@@ -18,6 +18,8 @@ type EcosystemPillar = {
   description: string;
   availability: string;
   icon: LucideIcon;
+  assetLogo?: string;
+  networkLogo?: string;
   href?: string;
   linkLabel?: string;
 };
@@ -29,8 +31,10 @@ const PILLARS: EcosystemPillar[] = [
     title: "OKBOND on Polygon",
     description:
       "The OKBOND digital asset sits at the centre of a Polygon-based ecosystem designed for transparent, accessible participation.",
-    availability: "Foundation layer · Polygon network",
+    availability: "Foundation layer",
     icon: Coins,
+    assetLogo: "/okbond-logo-drive.webp",
+    networkLogo: "/polygon-logo.svg",
     href: "/token",
     linkLabel: "View token",
   },
@@ -156,13 +160,16 @@ export default function EcosystemDiscovery() {
                   <span className="okbond-discovery__icon"><Icon aria-hidden="true" /></span>
                 </div>
                 <div className="okbond-discovery__node" aria-hidden="true">
-                  <span />
+                  {pillar.assetLogo ? <img src={pillar.assetLogo} alt="" /> : <span />}
                 </div>
                 <p className="okbond-discovery__card-eyebrow">{pillar.eyebrow}</p>
                 <h3>{pillar.title}</h3>
                 <p className="okbond-discovery__description">{pillar.description}</p>
                 <div className="okbond-discovery__card-footer">
-                  <span>{pillar.availability}</span>
+                  <span className="okbond-discovery__availability">
+                    {pillar.availability}
+                    {pillar.networkLogo ? <><span aria-hidden="true"> · </span><img src={pillar.networkLogo} alt="Polygon Network" /></> : null}
+                  </span>
                   {pillar.href && pillar.linkLabel ? (
                     <a href={pillar.href} className="okbond-discovery__link">
                       {pillar.linkLabel} <ArrowUpRight aria-hidden="true" />
