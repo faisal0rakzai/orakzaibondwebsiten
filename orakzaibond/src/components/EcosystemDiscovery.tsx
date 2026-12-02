@@ -20,6 +20,8 @@ type EcosystemPillar = {
   icon: LucideIcon;
   assetLogo?: string;
   networkLogo?: string;
+  visualImage?: string;
+  visualAlt?: string;
   href?: string;
   linkLabel?: string;
 };
@@ -46,6 +48,8 @@ const PILLARS: EcosystemPillar[] = [
       "Explore the utility vision across everyday services, travel, mobility and property—introduced clearly as experiences develop.",
     availability: "Utility experiences · Availability varies",
     icon: Layers3,
+    visualImage: "/ecosystem-utilities.webp",
+    visualAlt: "Illustration of everyday utilities, including water, gas, and electricity",
     href: "#okbond-ecosystem",
     linkLabel: "Explore services",
   },
@@ -159,8 +163,17 @@ export default function EcosystemDiscovery() {
                   <span className="okbond-discovery__number">{pillar.number}</span>
                   <span className="okbond-discovery__icon"><Icon aria-hidden="true" /></span>
                 </div>
-                <div className="okbond-discovery__node" aria-hidden="true">
-                  {pillar.assetLogo ? <img src={pillar.assetLogo} alt="" /> : <span />}
+                <div
+                  className={`okbond-discovery__node${pillar.visualImage ? " okbond-discovery__node--visual" : ""}`}
+                  aria-hidden={pillar.visualImage ? undefined : true}
+                >
+                  {pillar.visualImage ? (
+                    <img src={pillar.visualImage} alt={pillar.visualAlt ?? ""} />
+                  ) : pillar.assetLogo ? (
+                    <img src={pillar.assetLogo} alt="" />
+                  ) : (
+                    <span />
+                  )}
                 </div>
                 <p className="okbond-discovery__card-eyebrow">{pillar.eyebrow}</p>
                 <h3>{pillar.title}</h3>
