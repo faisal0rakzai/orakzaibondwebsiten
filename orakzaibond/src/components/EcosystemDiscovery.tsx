@@ -22,6 +22,7 @@ type EcosystemPillar = {
   networkLogo?: string;
   visualImage?: string;
   visualAlt?: string;
+  visualShape?: "wide" | "square";
   href?: string;
   linkLabel?: string;
 };
@@ -61,6 +62,9 @@ const PILLARS: EcosystemPillar[] = [
       "Existing staking functionality gives holders a dedicated place to review participation. Planned features remain clearly separated from what is live.",
     availability: "Staking interface · Available on site",
     icon: LockKeyhole,
+    visualImage: "/staking-vault.webp",
+    visualAlt: "White vault door and combination wheel on a black background",
+    visualShape: "square",
     href: "/staking",
     linkLabel: "Open staking",
   },
@@ -164,7 +168,7 @@ export default function EcosystemDiscovery() {
                   <span className="okbond-discovery__icon"><Icon aria-hidden="true" /></span>
                 </div>
                 <div
-                  className={`okbond-discovery__node${pillar.visualImage ? " okbond-discovery__node--visual" : ""}`}
+                  className={`okbond-discovery__node${pillar.visualImage ? ` okbond-discovery__node--visual okbond-discovery__node--${pillar.visualShape ?? "wide"}` : ""}`}
                   aria-hidden={pillar.visualImage ? undefined : true}
                 >
                   {pillar.visualImage ? (
