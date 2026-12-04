@@ -3,7 +3,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 
 const audiences = [
   {
-    title: "Zero-Loss Prize Seekers",
+    title: "Lottery Participants",
     description:
       "Explore the planned on-chain prize-draw experience. Entry terms, eligibility, refunds and rewards will be published before any draw opens; no win or refund is guaranteed here.",
     image: "/audience-cards/prize-draw.webp",
@@ -17,14 +17,14 @@ const audiences = [
     alt: "Person using a laptop for digital services",
   },
   {
-    title: "Capital-Protected Savers",
+    title: "Safety Vault Concept",
     description:
       "Learn about the proposed 60-day Safety Vault concept. It is not a guarantee of principal protection or returns; final terms and availability must be confirmed before launch.",
     image: "/audience-cards/savers.webp",
     alt: "Financial chart with glowing market data",
   },
   {
-    title: "Staking & Yield Investors",
+    title: "Staking Participants",
     description:
       "Review the planned staking experience. Pools, APY, lockups, liquidity and smart-contract terms are subject to verification and publication; returns are not assured.",
     image: "/audience-cards/staking.webp",

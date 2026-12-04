@@ -324,8 +324,8 @@ export default function FounderSection() {
                 color:         "#f3ecd1",
               }}
             >
-              A Sovereign{" "}
-              <span style={goldTextStyle()} className="italic">Empire</span>
+              A Project{" "}
+              <span style={goldTextStyle()} className="italic">Vision</span>
               {" "}Built on Character
             </h2>
 
@@ -340,10 +340,7 @@ export default function FounderSection() {
               className="mb-8 text-base"
               style={{ color: "rgba(201,194,169,0.75)", lineHeight: 1.82 }}
             >
-              Over twelve years, Faisal Orakzai built and tested an empire — proving that sovereign
-              wealth is forged not through speculation, but through character, resilience, and
-              unshakeable principle. Today, Orakzai Bond is the financial instrument that
-              institution builders trust.
+              Faisal Orakzai founded Orakzai Bond, a digital-asset project on Polygon, alongside work in other business areas. The proposed Lottery 90% refund with 10% non-refundable is not implemented or guaranteed. OKBOND tokens, staking, rewards, utilities, and other features do not have capital protection.
             </p>
 
             {/* Quote block */}
@@ -363,8 +360,7 @@ export default function FounderSection() {
                   lineHeight: 1.65,
                 }}
               >
-                "Sovereign empires are not built on capital alone — they are forged in the fires of
-                resilience and enduring character."
+                "Long-term projects are built through resilience and enduring character."
               </blockquote>
             </div>
 

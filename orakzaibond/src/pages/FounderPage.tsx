@@ -42,12 +42,12 @@ const TIMELINE = [
   {
     year: "2018",
     title: "The Foundation",
-    body: "Entered the Real Estate sector, building the initial vision for asset-backed wealth."
+    body: "Entered the real estate sector and began developing a business vision."
   },
   {
     year: "2021",
     title: "The Test of Character",
-    body: "Amidst a global market crash, Faisal chose Character over Capital. To ensure his investors faced zero loss, he paused operations and returned to professional employment to personally stabilize financial obligations."
+    body: "During a global market downturn, Faisal paused operations and returned to professional employment while addressing financial obligations."
   },
   {
     year: "2023",
@@ -57,7 +57,7 @@ const TIMELINE = [
   {
     year: "2026",
     title: "$OKBOND Launch",
-    body: "The culmination of a 12-year vision, launching the world's first Capital-Protected Decentralized Bond."
+    body: "A milestone in a long-term vision: the OKBOND project launch."
   }
 ];
 
@@ -493,7 +493,7 @@ function MissionSection() {
               color: "#FCF6BA"
             }}
           >
-            Zero-Loss Paradigm
+            Lottery Refund Proposal
             <span className="mx-3" style={{ color: "#8a6a1c" }}>
               |
             </span>
@@ -504,14 +504,12 @@ function MissionSection() {
             className="text-[15px] md:text-[17px]"
             style={{ lineHeight: 1.85, color: "rgba(212,203,168,0.92)" }}
           >
-            Faisal is the architect behind{" "}
-            <span style={{ color: "#FCF6BA", fontWeight: 500 }}>$OKBOND</span> —
-            the world's premier capital-protected decentralized bond protocol.
-            This mission synthesizes high-value{" "}
-            <span style={{ color: "#FCF6BA" }}>Real World Assets (RWA)</span>{" "}
-            with the immutable transparency of the{" "}
-            <span style={{ color: "#FCF6BA" }}>Polygon blockchain</span>,
-            establishing a new standard for wealth preservation.
+            Faisal founded{" "}
+            <span style={{ color: "#FCF6BA", fontWeight: 500 }}>$OKBOND</span>,
+            a digital-asset project on Polygon. The proposed Lottery 90% refund with
+            10% non-refundable is not implemented or guaranteed. OKBOND tokens,
+            staking, rewards, utilities, and other project features do not provide
+            capital protection; future asset-related concepts are not verified here.
           </p>
 
           {/* Metric strip */}
@@ -520,9 +518,9 @@ function MissionSection() {
             style={{ borderTop: "1px solid rgba(191,149,63,0.22)" }}
           >
             {[
-              { label: "Capital Protection", value: "100%" },
+              { label: "Lottery refund model (proposed)", value: "Conditional" },
               { label: "Network", value: "Polygon" },
-              { label: "Asset Class", value: "RWA-Backed" }
+              { label: "Asset Class", value: "Digital token" }
             ].map((m) => (
               <div key={m.label} className="text-center">
                 <p
@@ -1180,7 +1178,7 @@ function IntegrityBadge() {
         className="relative text-[11px] font-medium uppercase"
         style={{ ...goldTextStyle(), letterSpacing: "0.18em" }}
       >
-        Admin-Controlled Integrity Verified
+        Project Governance Overview
       </span>
     </motion.div>
   );

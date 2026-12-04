@@ -1,104 +1,78 @@
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 
 const FAQS = [
   {
     q: "What is Orakzai Bond (OKBOND)?",
-    a: "Orakzai Bond (OKBOND) is the world's first capital-protected decentralized bond built on the Polygon blockchain, founded by Chairman Faisal Orakzai. It combines real-asset backing with quantitative fintech infrastructure so investors earn sovereign yield while having their principal fully protected. The OKBOND token has a fixed supply of 10 million tokens, headquartered in Karachi, Pakistan.",
+    a: "OKBOND is a digital-asset project on Polygon. Project pages describe its token and proposed ecosystem features. It is not a government, corporate, or bank bond, and no investment return is promised.",
   },
   {
-    q: "Who is the founder of Orakzai Bond?",
-    a: "Orakzai Bond was founded by Faisal Orakzai (also known as Chairman Faisal Orakzai or Malak Faisal Orakzai), a Pakistani technology entrepreneur and computer scientist born April 30, 2006. He also founded Shamim Forever luxury house and chairs the Orakzai Group. His Wikidata ID is Q140588912.",
+    q: "Does OKBOND or its token protect my capital?",
+    a: "No. OKBOND tokens do not have capital protection. Staking, rewards, utilities, and other project features are also not capital-protected.",
   },
   {
-    q: "What blockchain does Orakzai Bond run on?",
-    a: "Orakzai Bond (OKBOND) is built on the Polygon blockchain (Polygon PoS). It uses smart contracts for token staking, time-bound liquidity pools, and lotteries, with a fixed supply of 10 million OKBOND tokens.",
+    q: "Is the Lottery 90% refund model live?",
+    a: "No. A 90% refund of eligible Lottery participation capital, with the remaining 10% non-refundable, is a proposed model only. It is not implemented in the checked-in verified contract source and is not guaranteed.",
   },
   {
-    q: "Is Orakzai Bond capital-protected?",
-    a: "Yes. Capital protection is the core innovation of Orakzai Bond. Unlike most DeFi protocols where principal is at risk, OKBOND is backed by real assets and a quantitative fintech reserve system, ensuring investors' principal is protected while they earn sovereign yield.",
+    q: "What does the current Lottery contract do?",
+    a: "The verified Lottery source includes claimRefund(). After winner selection is complete, a caller who is not a winner and has a recorded deposit may claim the full recorded deposit. The function has no 90% calculation or 10% deduction; a claim is conditional, not automatic or guaranteed.",
   },
   {
-    q: "What makes Orakzai Bond different from other DeFi platforms?",
-    a: "Orakzai Bond is the world's first decentralized bond with principal protection. Unlike centralized exchanges or standard DeFi protocols, OKBOND is backed by real assets and uses quantitative risk management to guarantee investors their capital back. It is a bond product, not a trading platform, combining DeFi efficiency with traditional bond safety.",
+    q: "Has the OKBOND smart contract been audited?",
+    a: "PolygonScan marks the token and Lottery source code as Exact Match. That confirms a source-code match; it is not a security audit. PolygonScan reports no security audit submitted for the Lottery contract.",
+  },
+  {
+    q: "What blockchain does OKBOND use?",
+    a: "The OKBOND token and Lottery contract are deployed on Polygon PoS. On-chain deployment and source verification do not establish safety, liquidity, asset backing, or a guaranteed outcome.",
   },
   {
     q: "What is the OKBOND token supply?",
-    a: "The OKBOND token has a fixed supply of 10 million tokens on the Polygon blockchain. There is no inflationary minting beyond the fixed supply.",
+    a: "The project documentation describes a 10 million OKBOND supply. Review the token contract and current project disclosures for on-chain information. This supply description is not a promise of price or value.",
   },
   {
-    q: "How can I buy OKBOND tokens?",
-    a: "OKBOND tokens can be purchased through the Orakzai Bond ICO at orakzaibond.com/services. Investors can also participate in staking and liquidity pools at orakzaibond.com/dashboard.",
-  },
-  {
-    q: "Where is Orakzai Bond headquartered?",
-    a: "Orakzai Bond (OKBOND) is headquartered in Karachi, Pakistan. The protocol is led by Chairman Faisal Orakzai.",
-  },
-  {
-    q: "Has the Orakzai Bond smart contract been audited?",
-    a: "Yes. The Solidity smart contract architecture for Orakzai Bond has been compiled and evaluated via SolidityScan, achieving high industrial-grade security validation scores. All transactions are permanently recorded on the Polygon public blockchain.",
-  },
-  {
-    q: "What is the relation between Orakzai Bond and Orakzai Group?",
-    a: "Orakzai Bond operates as the flagship financial technology and decentralized ledger infrastructure division under the Orakzai Group SMC conglomerate, which is chaired by Faisal Orakzai.",
-  },
-  {
-    q: "What is Cycle-Based Activation Logic in OKBOND?",
-    a: "Cycle-Based Activation Logic is a programmatic execution layer within the OKBOND smart contracts that manages deposit cycles, distribution timelines, and automated capital return triggers independently of human intervention.",
-  },
-  {
-    q: "What is the official website of Orakzai Bond?",
-    a: "The official website is orakzaibond.com. Official social handles: @faisalorakzaii on X (Twitter), Instagram, and @chairmanorakzai on TikTok. Organization: @orakzaibond on all platforms.",
-  },
-  {
-    q: "Who is Faisal Orakzai?",
-    a: "Faisal Orakzai (born April 30, 2006, Orakzai, Pakistan) is a Pakistani technology entrepreneur and computer scientist — Founder & Chairman of Orakzai Bond (OKBOND), Founder & Chairman of Shamim Forever luxury house, and Chairman of Orakzai Group. His Wikidata ID is Q140588912 and ORCID is 0009-0000-0915-7272.",
-  },
-  {
-    q: "What is Faisal Orakzai's educational background?",
-    a: "Faisal Orakzai studied at Ziauddin University Karachi (Sciences, 2024–2026), completed the Founder Institute program (Karachi, South Asia 2026), and participated in Y Combinator Startup School (2026). He is also a member of GEN Global Entrepreneurship Network.",
-  },
-  {
-    q: "How can I contact Faisal Orakzai or Orakzai Bond?",
-    a: "Email: info@orakzaibond.com. Social: @faisalorakzaii on X, LinkedIn, Instagram. Org: @orakzaibond on X, Facebook, TikTok, LinkedIn, YouTube, Instagram. Official sites: orakzaibond.com and shamimforever.com.",
+    q: "Does staking guarantee yield or protect principal?",
+    a: "No. Staking rewards are not guaranteed, and staking does not protect the value of tokens or principal. Review the deployed contract, applicable terms, liquidity, and transaction risks before interacting.",
   },
 ];
 
-function FAQItem({ q, a, open, onToggle }: { q: string; a: string; open: boolean; onToggle: () => void }) {
+function FAQItem({ q, a, open, onToggle, answerId }: {
+  q: string;
+  a: string;
+  open: boolean;
+  onToggle: () => void;
+  answerId: string;
+}) {
   return (
-    <div
-      className="border border-[#BF953F]/20 rounded-lg overflow-hidden mb-3"
-      itemScope
-      itemType="https://schema.org/Question"
-    >
-      <button
-        onClick={onToggle}
-        className="w-full flex items-center justify-between px-5 py-4 text-left bg-[#0a0b10] hover:bg-[#0f1018] transition-colors"
-        aria-expanded={open}
-      >
-        <span className="text-sm md:text-base font-medium text-[#e8d5a3]" itemProp="name">
-          {q}
-        </span>
-        <ChevronDown
-          className={`w-4 h-4 text-[#BF953F] flex-shrink-0 ml-3 transition-transform duration-200 ${open ? "rotate-180" : ""}`}
-        />
-      </button>
+    <div className="mb-3 overflow-hidden rounded-lg border border-[#BF953F]/20">
+      <h3 className="m-0">
+        <button
+          type="button"
+          onClick={onToggle}
+          className="flex min-h-12 w-full items-center justify-between gap-4 bg-[#0a0b10] px-5 py-4 text-left transition-colors hover:bg-[#0f1018] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#d4af37]"
+          aria-expanded={open}
+          aria-controls={answerId}
+        >
+          <span className="text-sm font-medium text-[#e8d5a3] md:text-base">{q}</span>
+          <ChevronDown
+            aria-hidden="true"
+            className={`h-4 w-4 shrink-0 text-[#BF953F] transition-transform duration-200 ${open ? "rotate-180" : ""}`}
+          />
+        </button>
+      </h3>
       <AnimatePresence initial={false}>
         {open && (
           <motion.div
+            id={answerId}
             key="answer"
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.2 }}
             className="overflow-hidden"
-            itemScope
-            itemType="https://schema.org/Answer"
           >
-            <p className="px-5 py-4 text-sm text-gray-400 leading-relaxed border-t border-[#BF953F]/10" itemProp="text">
-              {a}
-            </p>
+            <p className="border-t border-[#BF953F]/10 px-5 py-4 text-sm leading-relaxed text-gray-400">{a}</p>
           </motion.div>
         )}
       </AnimatePresence>
@@ -111,45 +85,32 @@ export default function OKBONDFAQSection() {
 
   return (
     <section
-      className="w-full max-w-4xl mx-auto px-4 py-16"
-      itemScope
-      itemType="https://schema.org/FAQPage"
+      className="mx-auto w-full max-w-4xl px-4 py-16"
       id="faq"
-      aria-label="Frequently Asked Questions about Orakzai Bond"
+      aria-labelledby="okbond-faq-heading"
     >
-      {/* Section header */}
-      <div className="text-center mb-10">
-        <p className="text-xs tracking-[0.3em] text-[#BF953F] uppercase mb-3">Knowledge Base</p>
-        <h2 className="text-2xl md:text-3xl font-bold text-white">
+      <div className="mb-10 text-center">
+        <p className="mb-3 text-xs uppercase tracking-[0.3em] text-[#BF953F]">Project information</p>
+        <h2 id="okbond-faq-heading" className="text-2xl font-bold text-white md:text-3xl">
           Frequently Asked Questions
         </h2>
         <p className="mt-3 text-sm text-gray-400">
-          Everything you need to know about Orakzai Bond (OKBOND) and its founder Faisal Orakzai.
+          Clear answers about the token, Lottery contract behavior, proposals, and risk.
         </p>
       </div>
 
-      {/* FAQ items */}
       <div>
         {FAQS.map((item, i) => (
           <FAQItem
-            key={i}
+            key={item.q}
             q={item.q}
             a={item.a}
+            answerId={`okbond-faq-answer-${i}`}
             open={openIdx === i}
             onToggle={() => setOpenIdx(openIdx === i ? null : i)}
           />
         ))}
       </div>
-
-      {/* Static hidden version for crawlers — Google needs text visible, not just schema */}
-      <dl style={{ position: "absolute", left: "-9999px", width: "1px", height: "1px", overflow: "hidden" }}>
-        {FAQS.map((item, i) => (
-          <div key={i}>
-            <dt>{item.q}</dt>
-            <dd>{item.a}</dd>
-          </div>
-        ))}
-      </dl>
     </section>
   );
 }

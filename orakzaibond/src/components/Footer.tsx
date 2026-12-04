@@ -78,8 +78,8 @@ const links = [
 ];
 
 const legalLinks = [
-  { labelKey: "nav.rules", label: "How to Buy", href: "/guide" },
-  { labelKey: "nav.rules", label: "Rules & Disclaimer", href: "/rules" },
+  { labelKey: "nav.rules", label: "User Guide", href: "/guide" },
+  { labelKey: "nav.rules", label: "Rules", href: "/rules" },
   { labelKey: "nav.system", label: "How It Works", href: "/system" },
   { labelKey: "nav.winners", label: "Winners Hall", href: "/winners" },
   { labelKey: "nav.founder", label: "The Group", href: "/founder" },
@@ -181,7 +181,7 @@ export default function Footer() {
                     href={link.href}
                     className="text-sm uppercase tracking-[0.06em] text-[#aaa69b] transition hover:text-[#f0d77e] focus-visible:outline-none focus-visible:text-[#f0d77e] sm:text-[15px]"
                   >
-                    {t(link.labelKey) || link.label}
+                    {link.href === "/guide" || link.href === "/rules" ? link.label : t(link.labelKey) || link.label}
                   </a>
                 </li>
               ))}
@@ -212,7 +212,7 @@ export default function Footer() {
 
         <div className="border-t border-white/10 py-6">
           <p className="mx-auto max-w-5xl text-center text-[10px] leading-5 text-[#807c73] sm:text-xs sm:leading-6">
-            OKBOND is a digital-asset project, not a government, corporate or bank bond. Digital assets involve risk. No yield, repayment, liquidity, prize, refund, reserve backing, audit or principal protection is guaranteed. Review applicable terms and laws before participating.
+            OKBOND is a digital-asset project, not a government, corporate or bank bond. The live Lottery contract permits a conditional full-recorded-deposit claim after winner selection for a non-winning participant with a recorded deposit. The proposed Lottery 90% refund with 10% non-refundable is not implemented or guaranteed. No capital protection applies to OKBOND tokens, staking, rewards, utilities, or other features. Digital assets involve risk; review applicable terms and laws before participating.
           </p>
           <div className="mt-5 flex flex-col items-center justify-between gap-3 text-center sm:flex-row sm:text-left">
             <p className="text-xs text-[#8e897e]">&copy; 2026 Orakzai Bond. All rights reserved.</p>

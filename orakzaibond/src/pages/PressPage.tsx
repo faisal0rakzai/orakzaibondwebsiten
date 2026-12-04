@@ -46,12 +46,12 @@ import { useEffect } from "react";
           },
           {
             "@type": "Article",
-            "headline": "Orakzai Bond: World's First Capital-Protected Decentralized Bond",
+            "headline": "Orakzai Bond: OKBOND project overview",
             "url": "https://hackernoon.com/u/faisalorakzai",
             "author": { "@type": "Person", "name": "Faisal Orakzai" },
             "publisher": { "@type": "Organization", "name": "HackerNoon" },
             "datePublished": "2026-06-01",
-            "about": "Orakzai Bond OKBOND capital-protected DeFi blockchain Pakistan"
+            "about": "Orakzai Bond OKBOND DeFi blockchain Pakistan"
           },
           {
             "@type": "Article",
@@ -73,8 +73,8 @@ import { useEffect } from "react";
     {
       outlet: "HackerNoon",
       type: "Published Author",
-      headline: "Orakzai Bond — World's First Capital-Protected Decentralized Bond on Polygon",
-      excerpt: "Faisal Orakzai writes on blockchain architecture, DeFi innovation, and the philosophy behind capital-protected digital bonds. Published and indexed on HackerNoon.",
+      headline: "Orakzai Bond — OKBOND project on Polygon",
+      excerpt: "Faisal Orakzai writes on blockchain architecture and DeFi innovation. Published and indexed on HackerNoon.",
       url: "https://hackernoon.com/u/faisalorakzai",
       date: "2026",
       tag: "Blockchain / DeFi",
@@ -101,7 +101,7 @@ import { useEffect } from "react";
       outlet: "The Org",
       type: "Organization Profile",
       headline: "Orakzai Bond Org Chart — 37+ Leaders Publicly Listed",
-      excerpt: "Orakzai Bond maintains a publicly verified organizational chart on The Org, documenting its leadership hierarchy of 37+ verified team members across 7 divisions.",
+      excerpt: "The Org profile presents information about Orakzai Bond and its listed organization.",
       url: "https://theorg.com/org/orakzai-bond",
       date: "2026",
       tag: "Organization",
@@ -137,7 +137,7 @@ import { useEffect } from "react";
       outlet: "Peerlist",
       type: "Developer Profile",
       headline: "Faisal Orakzai — Verified Developer Profile on Peerlist",
-      excerpt: "Verified developer and entrepreneur profile on Peerlist, showcasing technical contributions to blockchain development and open-source fintech infrastructure.",
+      excerpt: "Developer and entrepreneur profile on Peerlist.",
       url: "https://peerlist.io/faisalorakzai",
       date: "2026",
       tag: "Technology",
@@ -171,7 +171,7 @@ import { useEffect } from "react";
           <p style={{ color: "#BF953F", fontSize: 10, letterSpacing: "0.45em", textTransform: "uppercase", marginBottom: 10, marginTop: 0 }}>Press & Media</p>
           <h1 style={{ fontSize: 36, fontWeight: 200, letterSpacing: "-0.02em", margin: "0 0 14px" }}>Coverage & Recognition</h1>
           <p style={{ color: "#3a3530", fontSize: 14, maxWidth: 540, margin: "0 auto 32px", lineHeight: 1.8 }}>
-            Orakzai Bond and its founder Faisal Orakzai are featured across 24+ verified platforms,
+            Orakzai Bond and its founder Faisal Orakzai have profiles and mentions across platforms,
             academic indices, and global entrepreneurship networks.
           </p>
           <div style={{ display: "flex", gap: 24, justifyContent: "center", flexWrap: "wrap" }}>

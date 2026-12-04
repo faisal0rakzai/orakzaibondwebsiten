@@ -438,8 +438,12 @@
     padding: 0.25rem 0 0.75rem;
   }
 
+  .okbond-hero__visual-caption {
+    display: none;
+  }
+
   .okbond-hero__visual {
-    height: clamp(17rem, 66vw, 20rem);
+    height: clamp(16rem, 66vw, 19rem);
   }
 }
 
@@ -482,7 +486,7 @@
 
 @media (max-width: 380px) {
   .okbond-hero__visual {
-    height: 18.5rem;
+    height: 17.5rem;
   }
 
   .okbond-service-card {

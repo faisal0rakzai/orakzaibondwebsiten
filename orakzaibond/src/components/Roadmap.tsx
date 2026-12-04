@@ -49,10 +49,10 @@ const PHASE_DATA = [
     phase: "2026 Q2",
     stage: "I",
     title: "Foundation & Transparency",
-    body: "Establishing OKBOND as a stable, audited, and trustworthy sovereign digital asset on Polygon Mainnet — the bedrock on which the entire ecosystem is built.",
+    body: "Planned foundation work for the OKBOND project on Polygon Mainnet. Source-code verification is not an audit, and no stability or sovereign status is asserted.",
     milestones: [
       "Official OKBOND Launch on Polygon Network",
-      "Security Audit & Smart Contract Verification",
+      "Independent security review (planned; not completed)",
       "60% Liquidity Injection Model — market stability activated",
     ],
   },
@@ -62,15 +62,15 @@ const PHASE_DATA = [
     title: "Utility Expansion",
     body: "Expanding the ecosystem's utility with unique participation mechanics that protect every investor's capital absolutely.",
     milestones: [
-      "Mega Lottery & Staking Dashboard launch",
-      "Zero-Loss Participation Mechanism — 100% cashback for non-winners via smart contract",
+      "Planned Lottery and staking dashboard work",
+      "Proposed Lottery-only 90/10 allocation model; not operational or guaranteed. Current claimRefund() requires completed winner selection, a caller who is not a winner, and a recorded deposit, and pays that full recorded deposit.",
     ],
   },
   {
     phase: "2026 Q4",
     stage: "I",
     title: "Global Community",
-    body: "Building a robust global presence and integrating with the broader fintech landscape — 50,000 verified members as the minimum threshold.",
+    body: "Plan: explore community growth and possible fintech integrations; targets are aspirational, not current facts.",
     milestones: [
       "Global Ambassador Program activation",
       "Fintech integration partnerships",
@@ -93,19 +93,19 @@ const PHASE_DATA = [
     title: "Infrastructure Deployment — OSG",
     body: "The Orakzai Group transitions from a financial asset to a global infrastructure provider — deploying its proprietary blockchain layer and ecosystem tools.",
     milestones: [
-      "Orakzai Sovereign Grid (OSG): Master blockchain layer + OSG Explorer launched",
+      "Planned concept: Orakzai Sovereign Grid (OSG) and an OSG Explorer",
       "OSG governance and explorer tools deployed for the ecosystem",
-      "OreC (Real Estate Chain): Physical stock assets (Pakistan & Global) migrated to OSG",
+      "Planned concept: explore property-related services; no real-asset backing is verified",
     ],
   },
   {
     phase: "2029",
     stage: "II",
     title: "The Global Super-Ecosystem",
-    body: "Full realization of the Orakzai vision — a self-sustaining, multi-sector sovereign super-app operating across transport, property, and commerce at global scale.",
+    body: "Long-term vision: explore possible transport, property, and commerce services. These are plans, not currently established services.",
     milestones: [
       "OTC (Transport Chain): Super-App — Ride-hailing, Hotel Booking, Logistics on OSG",
-      "OPC (Properties Chain): Fractionalized real estate ownership from $1",
+      "Planned concept: possible property-related features; availability and terms are unconfirmed",
       "Orakzai Mart: Global e-commerce — 100k+ products, OSG payments, OTC logistics",
     ],
   },
@@ -257,7 +257,7 @@ function PhaseItem({ item, index }: { item: typeof PHASE_DATA[number]; index: nu
   );
 }
 
-/* ── Closing sovereign status plate ─────────────────────────────────────── */
+/* ── Closing roadmap concept plate ─────────────────────────────────────── */
 function SovereignPlate() {
   return (
     <motion.div
@@ -273,7 +273,7 @@ function SovereignPlate() {
           boxShadow: "0 0 32px rgba(191,149,63,0.1), 0 0 64px rgba(191,149,63,0.05)",
           backdropFilter: "blur(20px)",
         }}>
-        <p style={{ ...chapterLabelStyle(), color: "rgba(191,149,63,0.6)" }}>Sovereign Grid Status</p>
+        <p style={{ ...chapterLabelStyle(), color: "rgba(191,149,63,0.6)" }}>Roadmap concept status</p>
         <p className="mt-2 text-sm" style={{ color: "rgba(201,194,169,0.55)", fontStyle: "italic", maxWidth: "360px" }}>
           All phases are subject to strategic optimization for maximum ecosystem value.
         </p>
@@ -326,7 +326,7 @@ export default function Roadmap() {
           <p className="mx-auto max-w-2xl text-base"
             style={{ color: "rgba(201,194,169,0.65)", lineHeight: 1.8, fontStyle: "italic",
               fontFamily: "'Playfair Display', Georgia, serif" }}>
-            From sovereign digital bond dominance to a global infrastructure empire —
+            From the project's digital-token plans to potential future infrastructure concepts —
             the precise evolution of the Orakzai Group ecosystem.
           </p>
         </motion.header>
@@ -344,7 +344,7 @@ export default function Roadmap() {
           </div>
 
           {/* ── Stage II ── */}
-          <StageBanner stage="II" label="Sovereign Grid Expansion" years="2028 – 2029" />
+          <StageBanner stage="II" label="Future Grid Concept" years="2028 – 2029" />
           <div className="relative">
             <AnimatedTimelineLine itemCount={stage2.length} />
             <ol className="relative space-y-16 md:space-y-24">

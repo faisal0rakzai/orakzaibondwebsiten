@@ -1,45 +1,32 @@
 import { useSEO, PAGE_SEO } from "@/components/SEO";
 import { motion } from "framer-motion";
 import {
-  Shield, CheckCircle, ExternalLink, Lock, AlertTriangle,
-  FileText, Eye, Zap, Globe, Download, BadgeCheck,
+  Shield, CheckCircle, ExternalLink, AlertTriangle,
+  FileText, Eye, Zap, Globe, Download,
   Building2, Award, Landmark, BookOpen,
 } from "lucide-react";
 
 const CONTRACTS = [
   { label: "OKBOND Token",      addr: "0xA61aA3460561A91A7402A3F32413e7253fE75bDa", type: "ERC-20 Token",       verified: true },
-  { label: "ICO Contract",      addr: "0x7BB2458740c4F491277973212309d831385Ab9D7", type: "Token Sale",          verified: true },
-  { label: "Vault",             addr: "0x3Cb45d2022e2E15AFa8C4822647B89935a2ceD08", type: "Reserve Vault",       verified: true },
-  { label: "Staking",           addr: "0x5067e9E4Ef827cE0Cc06a44B786668522732fB4e", type: "Staking Protocol",    verified: true },
-  { label: "Notebook Registry", addr: "0xa6a1C3D97e629326ad812e97e927622A8dA711a3", type: "Protocol Registry",   verified: true },
+  { label: "Lottery Contract", addr: "0x5bc55d4b347e39b986864e28604ddca5de6357b7", type: "Lottery", verified: true },
 ];
 
 const SECURITY_FEATURES = [
-  { icon: <Lock className="w-5 h-5" />,          title: "Timelock Systems",        desc: "All critical parameter changes go through a mandatory timelock period, preventing instant manipulation." },
-  { icon: <AlertTriangle className="w-5 h-5" />, title: "Emergency Pause",         desc: "Each contract includes an emergency pause mechanism controlled by the multisig for incident response." },
-  { icon: <Eye className="w-5 h-5" />,           title: "On-chain Transparency",   desc: "All reserve allocations, staking pools, and treasury movements are fully verifiable on Polygon mainnet." },
-  { icon: <Shield className="w-5 h-5" />,        title: "Vault Protection",        desc: "The reserve vault maintains collateral ratios with automated alerts for any reserve deviation." },
-  { icon: <FileText className="w-5 h-5" />,      title: "Smart Contract Review",   desc: "Core contracts have been reviewed for security vulnerabilities. Review reports are publicly available." },
-  { icon: <Globe className="w-5 h-5" />,         title: "Decentralized Control",   desc: "Contract ownership is managed via multisig with no single point of failure." },
+  { icon: <Eye className="w-5 h-5" />, title: "Published Source", desc: "PolygonScan marks the listed token and lottery contract source as verified. Source verification is not an independent security audit." },
+  { icon: <FileText className="w-5 h-5" />, title: "Independent Audit", desc: "No independent smart-contract audit has been submitted. Verified source does not establish that code is secure." },
 ];
 
 const RISK_ITEMS = [
-  "Smart contract risk — despite security reviews, no code is 100% free of vulnerabilities.",
+  "Smart contract risk — no independent audit has been submitted; verified source can still contain vulnerabilities.",
+  "Lottery refund terms — eligible non-winners can claim their full recorded deposit only after winner selection; no refund is guaranteed.",
+  "A proposed 90% eligible Lottery participation capital refund with 10% non-refundable is not implemented. No capital protection is offered for tokens, staking, rewards, utilities, or other features.",
   "Crypto market volatility — OKBOND token price may fluctuate significantly.",
   "Regulatory uncertainty — DeFi regulations vary by jurisdiction.",
   "Staking lock risk — staked tokens cannot be withdrawn before the lock period ends.",
   "Liquidity risk — exit liquidity depends on market conditions at time of sale.",
 ];
 
-const AUDIT_DOCUMENTS = [
-  {
-    label: "Smart Contract Security Review",
-    date: "2026",
-    viewUrl: "https://drive.google.com/file/d/1T_isI9xvQQr_Mbkt1YyBvNF4kLUOcVgj/view?usp=drivesdk",
-    downloadUrl: "https://drive.google.com/uc?export=download&id=1T_isI9xvQQr_Mbkt1YyBvNF4kLUOcVgj",
-    badge: "Security",
-    badgeColor: "#22c55e",
-  },
+const PROJECT_DOCUMENTS = [
   {
     label: "OKBOND Whitepaper",
     date: "2026",
@@ -83,7 +70,7 @@ export default function SecurityPage() {
           <span className="text-xs text-primary font-mono tracking-widest uppercase">Security Center</span>
         </div>
         <h1 className="text-3xl md:text-4xl font-bold text-foreground">Protocol Security</h1>
-        <p className="text-muted-foreground text-sm mt-1">Verified contracts · Security review · Risk disclosures · Compliance</p>
+        <p className="text-muted-foreground text-sm mt-1">Published source · Risk disclosures · Project documents</p>
       </motion.div>
 
       {/* Corporate Verification Banner */}
@@ -97,7 +84,7 @@ export default function SecurityPage() {
           {[
             { icon: <Building2 className="w-5 h-5" />, title: "Registered Entity", value: "Orakzai Group SMC-Pvt Ltd", sub: "Khyber Pakhtunkhwa, Pakistan", color: "#EAB308" },
             { icon: <Landmark className="w-5 h-5" />,  title: "Blockchain Network", value: "Polygon Mainnet", sub: "Chain ID 137 · Verified On-Chain", color: "#8247E5" },
-            { icon: <Award className="w-5 h-5" />,     title: "Security Review", value: "Completed", sub: "Smart contracts independently reviewed", color: "#22c55e" },
+            { icon: <Award className="w-5 h-5" />,     title: "Independent Audit", value: "Not submitted", sub: "Source verification is not an audit", color: "#EAB308" },
           ].map((item) => (
             <div key={item.title} className="flex items-start gap-3">
               <div className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style={{ background: `${item.color}15`, border: `1px solid ${item.color}30` }}>
@@ -118,7 +105,7 @@ export default function SecurityPage() {
         initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05 }}
         className="rounded-2xl border border-border/40 bg-card/60 backdrop-blur-sm p-6 mb-6"
       >
-        <SectionHeader icon={<CheckCircle className="w-5 h-5" />} title="Verified Smart Contracts" sub="Polygon Mainnet · All contracts publicly verifiable on PolygonScan" />
+        <SectionHeader icon={<CheckCircle className="w-5 h-5" />} title="Verified Smart Contracts" sub="PolygonScan source verification does not constitute an audit" />
         <div className="space-y-3">
           {CONTRACTS.map((c, i) => (
             <motion.div
@@ -140,7 +127,7 @@ export default function SecurityPage() {
                 </div>
               </div>
               <a
-                href={`https://polygonscan.com/address/${c.addr}`}
+                href={c.label === "OKBOND Token" ? "https://polygonscan.com/address/0xA61aA3460561A91A7402A3F32413e7253fE75bDa#code" : "https://polygonscan.com/address/0x5bc55d4b347e39b986864e28604ddca5de6357b7#code"}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-1 text-xs text-primary hover:underline shrink-0"
@@ -158,7 +145,7 @@ export default function SecurityPage() {
         initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}
         className="rounded-2xl border border-border/40 bg-card/60 backdrop-blur-sm p-6 mb-6"
       >
-        <SectionHeader icon={<Zap className="w-5 h-5" />} title="Security Architecture" sub="Multi-layered defense-in-depth protocol design" />
+        <SectionHeader icon={<Zap className="w-5 h-5" />} title="Source Verification & Audit Status" sub="Published source is not an independent security review" />
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {SECURITY_FEATURES.map((f, i) => (
             <motion.div
@@ -182,9 +169,9 @@ export default function SecurityPage() {
           initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 }}
           className="rounded-2xl border border-border/40 bg-card/60 backdrop-blur-sm p-6"
         >
-          <SectionHeader icon={<FileText className="w-5 h-5" />} title="Security Documents" sub="View or download official documentation" />
+          <SectionHeader icon={<FileText className="w-5 h-5" />} title="Project Documents" sub="No independent audit report has been submitted" />
           <div className="space-y-3">
-            {AUDIT_DOCUMENTS.map(doc => (
+            {PROJECT_DOCUMENTS.map(doc => (
               <div
                 key={doc.label}
                 className="rounded-xl bg-muted/20 border border-border/30 px-4 py-4 hover:border-primary/30 hover:bg-primary/5 transition-all"

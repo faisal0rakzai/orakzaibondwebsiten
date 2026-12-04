@@ -68,7 +68,7 @@ function OSGBadge() {
       >
         <span className="absolute inset-0 rounded-md bg-gradient-to-b from-[#F5C518]/10 to-transparent" />
         <ShieldCheck className="relative w-3 h-3 text-[#F5C518]" strokeWidth={2.5} />
-        <span className="relative text-[9px] font-black uppercase tracking-[0.15em] text-[#F5C518]">Verified by OSG</span>
+        <span className="relative text-[9px] font-black uppercase tracking-[0.15em] text-[#F5C518]">OSG status · informational</span>
         <span className="relative w-1 h-1 rounded-full bg-[#F5C518] animate-pulse" />
       </button>
       <AnimatePresence>
@@ -81,7 +81,7 @@ function OSGBadge() {
           >
             <p className="text-[10px] font-bold text-[#F5C518] uppercase tracking-widest mb-1">On-Chain Settlement</p>
             <p className="text-[10px] text-white/70 leading-relaxed">
-              Rewards are pre-locked inside the OSG (Orakzai Sovereign Guard) smart contract and distributed automatically — no human approval required.
+              Review the current referral program rules and any applicable contract data. Interface status does not establish an audit, guarantee rewards or payouts, or replace published terms.
             </p>
           </motion.div>
         )}

@@ -63,10 +63,10 @@ export default function OKBONDHeatmap() {
         >
           <img
             src="/orakzai-global-network.webp"
-            alt="Orakzai Bond gold-and-black global network artwork, featuring its emblem, a world globe, and national flags."
+            alt="Illustrative black-and-gold global network artwork with a globe, connection lines, and country flags."
             className="block h-auto w-full"
-            width={1920}
-            height={1920}
+            width={1200}
+            height={1200}
             loading="lazy"
             decoding="async"
           />
@@ -79,7 +79,7 @@ export default function OKBONDHeatmap() {
           className="mt-7 text-center md:mt-9"
         >
           <p className="text-2xl font-semibold tracking-tight md:text-3xl" style={{ color: "#f7f4ec" }}>
-            <span style={{ color: "#f1d77a" }}>100+</span> Countries
+            <span style={{ color: "#f1d77a" }}>Global</span> Network Vision
           </p>
           <p className="mt-1 text-xs md:text-sm" style={{ color: "#9b9689" }}>
             Global network vision · Local availability may vary

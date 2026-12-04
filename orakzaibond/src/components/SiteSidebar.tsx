@@ -49,9 +49,9 @@ const DOC_LINKS = [
     href: "/whitepaper",
   },
   {
-    label: "Security Review",
+    label: "Security Information",
     icon: <Shield className="w-4 h-4" />,
-    href: "https://drive.google.com/file/d/1T_isI9xvQQr_Mbkt1YyBvNF4kLUOcVgj/view?usp=drivesdk",
+    href: "/security",
   },
 ];
 

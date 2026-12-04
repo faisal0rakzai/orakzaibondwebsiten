@@ -367,8 +367,8 @@ export default function WinnersHallOfFame({ provider }: WinnersHallOfFameProps) 
             of OKBOND
           </h2>
           <p className="text-muted-foreground max-w-xl mx-auto text-sm leading-relaxed">
-            Every winner is immortalised on-chain. Every address, a legacy. Blockchain-verified,
-            tamper-proof, and publicly auditable forever.
+            Where winner records are available, on-chain addresses can be inspected publicly.
+            On-chain visibility does not guarantee correctness, permanence, or independent verification.
           </p>
         </motion.div>
 

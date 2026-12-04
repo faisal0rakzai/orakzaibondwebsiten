@@ -74,7 +74,7 @@ const faqs = [
   { q: "Do I need POL to buy OKBOND?", a: "Yes. OKBOND is priced in POL (Polygon's native token). You need POL in your wallet to cover the token cost plus a small gas fee (~$0.01)." },
   { q: "Where can I get POL?", a: "Buy POL on Binance, Coinbase, or any major exchange, then withdraw to your Polygon PoS wallet address." },
   { q: "Is it safe to connect my wallet?", a: "Yes. Connecting only allows the site to read your address. No funds move unless you explicitly approve a transaction." },
-  { q: "What happens if I need a refund?", a: "OKBOND's Safety Vault guarantees 100% refund of your Lottery entry deposit — no questions asked." },
+  { q: "What happens if I need a refund?", a: "For Lottery only, the live contract lets a non-winner call claimRefund() after winner selection if they have a recorded deposit; it transfers that full recorded deposit. This is not a guaranteed refund. A proposed 90% eligible participation capital refund with 10% non-refundable is not implemented. No capital protection applies to tokens, staking, rewards, utilities, or other features." },
 ];
 
 export default function GuidePage() {

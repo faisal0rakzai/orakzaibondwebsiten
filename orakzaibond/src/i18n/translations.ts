@@ -79,7 +79,7 @@ const en: Dict = {
   "sidebar.docs":      "Documents",
   "sidebar.socials":   "Social",
   "sidebar.whitepaper":"Whitepaper",
-  "sidebar.audit":     "Audit Report",
+  "sidebar.audit":     "Security Information",
 
   // Calculator + Map
   "calc.title":        "OKBOND Smart Calculator",

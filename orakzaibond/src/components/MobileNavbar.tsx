@@ -34,7 +34,7 @@ export default function MobileNavbar({ address, okbondBalance, onConnect, onDisc
       <button
         type="button"
         onClick={onMenuToggle}
-        className="w-9 h-9 flex items-center justify-center rounded-lg border border-border/50 text-muted-foreground hover:text-primary hover:border-primary/40 transition-colors touch-manipulation"
+        className="w-11 h-11 flex items-center justify-center rounded-lg border border-border/50 text-muted-foreground hover:text-primary hover:border-primary/40 transition-colors touch-manipulation"
         style={{ WebkitTapHighlightColor: "transparent" }}
         aria-label="Open navigation menu"
       >

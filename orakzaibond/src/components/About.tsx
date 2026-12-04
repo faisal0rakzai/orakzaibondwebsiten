@@ -79,7 +79,7 @@ export default function About() {
               <h3 className="text-2xl font-bold text-foreground">Our Vision</h3>
             </div>
             <p className="text-muted-foreground leading-relaxed text-lg">
-              To become a leading Web3 financial ecosystem — where OKBOND is the currency of power, and every holder is a sovereign participant in a future built on trust, transparency, and unstoppable code.
+              To develop Web3 project concepts and digital services with clear information about availability, terms, and risk. Holding a token does not guarantee ownership, utility, returns, or protection.
             </p>
           </motion.div>
         </div>

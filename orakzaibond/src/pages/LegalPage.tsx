@@ -1,17 +1,15 @@
 import { useSEO, PAGE_SEO } from "@/components/SEO";
-import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import {
-  Shield, CheckCircle2, ExternalLink, FileText, Building2,
+  Shield, CheckCircle2, ExternalLink, FileText,
   Globe, Lock, Eye, RefreshCw, Zap, AlertCircle,
-  MapPin, Landmark, BarChart2, Users, Activity,
-  Download, BadgeCheck, BookOpen, Award,
+  Landmark, BarChart2, Users, Activity,
+  Download, BadgeCheck,
 } from "lucide-react";
 import { useLiveBlockchainData } from "@/hooks/useLiveBlockchainData";
 
 const OKBOND_CONTRACT = "0xA61aA3460561A91A7402A3F32413e7253fE75bDa";
-const POLYGONSCAN_URL = `https://polygonscan.com/token/${OKBOND_CONTRACT}`;
-const POLYGONSCAN_ADDRESS = `https://polygonscan.com/address/${OKBOND_CONTRACT}`;
+const POLYGONSCAN_URL = `https://polygonscan.com/address/${OKBOND_CONTRACT}#code`;
 
 const DOCUMENTS = [
   {
@@ -32,73 +30,23 @@ const DOCUMENTS = [
     type: "PDF",
     verified: true,
   },
-  {
-    id: "security-review",
-    title: "Smart Contract Security Review",
-    description: "Independent security review of all OKBOND smart contracts deployed on Polygon Mainnet.",
-    viewUrl: "https://drive.google.com/file/d/1T_isI9xvQQr_Mbkt1YyBvNF4kLUOcVgj/view?usp=drivesdk",
-    downloadUrl: "https://drive.google.com/uc?export=download&id=1T_isI9xvQQr_Mbkt1YyBvNF4kLUOcVgj",
-    type: "PDF",
-    verified: true,
-  },
-  {
-    id: "gold-cert",
-    title: "Gold Reserve Certificates",
-    description: "Certified documentation of gold reserve backing for OKBOND treasury. Available to verified investors upon request.",
-    viewUrl: "https://wa.me/923001234567?text=I%20would%20like%20to%20request%20the%20Gold%20Reserve%20Certificates%20for%20OKBOND%20verification.",
-    downloadUrl: null,
-    type: "Request",
-    verified: false,
-    requestOnly: true,
-  },
-  {
-    id: "property-deeds",
-    title: "Property Deeds — Azan Smart City",
-    description: "Official property deeds for Lahore and Islamabad land assets. Available to verified investors upon request.",
-    viewUrl: "https://wa.me/923001234567?text=I%20would%20like%20to%20request%20the%20Property%20Deeds%20for%20Azan%20Smart%20City%20verification.",
-    downloadUrl: null,
-    type: "Request",
-    verified: false,
-    requestOnly: true,
-  },
 ];
 
 const ASSETS = [
   {
-    id: "azan-lahore",
-    name: "Azan Smart City — Lahore",
-    category: "Real Estate",
-    description: "Sovereign land holdings within Lahore's Azan Smart City. Core pillar of OKBOND real-world collateral.",
-    status: "Active",
-    icon: Building2,
+    id: "collateral-disclosure",
+    name: "No verified collateral claim",
+    category: "Risk disclosure",
+    description: "No sovereign, gold, property, or other real-asset collateral claim is made here for OKBOND.",
+    status: "Not established",
+    icon: Shield,
     color: "#EAB308",
-  },
-  {
-    id: "azan-islamabad",
-    name: "Azan Smart City — Islamabad",
-    category: "Real Estate",
-    description: "Premium land portfolio in Islamabad capital territory, part of the Azan Smart City expansion.",
-    status: "Active",
-    icon: Building2,
-    color: "#EAB308",
-  },
-  {
-    id: "tribal-land",
-    name: "Sovereign Tribal Land — Orakzai KPK",
-    category: "Sovereign Territory",
-    description: "Ancestral sovereign land of the Orakzai tribal region, Khyber Pakhtunkhwa. Foundation of the Group's sovereign wealth base.",
-    status: "Documented",
-    icon: MapPin,
-    color: "#60A5FA",
   },
 ];
 
 const CONTRACTS_ON_CHAIN = [
-  { label: "OKBOND Token",      addr: "0xA61aA3460561A91A7402A3F32413e7253fE75bDa", type: "ERC-20" },
-  { label: "ICO Contract",      addr: "0x7BB2458740c4F491277973212309d831385Ab9D7", type: "Token Sale" },
-  { label: "Staking",           addr: "0x5067e9E4Ef827cE0Cc06a44B786668522732fB4e", type: "Staking" },
-  { label: "Vault",             addr: "0x3Cb45d2022e2E15AFa8C4822647B89935a2ceD08", type: "Reserve Vault" },
-  { label: "Notebook Registry", addr: "0xa6a1C3D97e629326ad812e97e927622A8dA711a3", type: "Registry" },
+  { label: "OKBOND Token", addr: "0xA61aA3460561A91A7402A3F32413e7253fE75bDa", type: "ERC-20" },
+  { label: "Lottery Contract", addr: "0x5bc55d4b347e39b986864e28604ddca5de6357b7", type: "Lottery" },
 ];
 
 export default function LegalPage() {
@@ -133,7 +81,7 @@ export default function LegalPage() {
             </div>
             <div>
               <p className="text-[10px] font-mono uppercase tracking-[0.3em] mb-1" style={{ color: "rgba(96,165,250,0.75)" }}>
-                OKBOND · Sovereignty · Transparency
+                OKBOND · Transparency
               </p>
               <h1
                 className="font-black leading-none"
@@ -144,7 +92,7 @@ export default function LegalPage() {
                   textShadow: "0 0 24px rgba(212,175,55,0.4)",
                 }}
               >
-                Sovereign Transparency Vault
+                Transparency Vault
               </h1>
             </div>
           </div>
@@ -221,7 +169,7 @@ export default function LegalPage() {
                 icon: Users,
                 color: "#22c55e",
               },
-              { label: "Blockchain Status", value: "Verified", sub: "Smart contract publicly audited", icon: Shield, color: "#22c55e" },
+              { label: "Source / Audit", value: "Source verified", sub: "No independent audit submitted", icon: Shield, color: "#EAB308" },
             ].map((card, i) => {
               const Icon = card.icon;
               return (
@@ -311,10 +259,9 @@ export default function LegalPage() {
                 </div>
                 {[
                   { label: "Blockchain Deployment", status: "Live on Polygon", color: "#22c55e", bg: "rgba(34,197,94,0.08)", border: "rgba(34,197,94,0.25)" },
-                  { label: "Smart Contract Audit", status: "Completed", color: "#22c55e", bg: "rgba(34,197,94,0.08)", border: "rgba(34,197,94,0.25)" },
-                  { label: "Land Asset Documentation", status: "Documented", color: "#60A5FA", bg: "rgba(96,165,250,0.08)", border: "rgba(96,165,250,0.25)" },
+                  { label: "Independent Smart Contract Audit", status: "Not submitted", color: "#EAB308", bg: "rgba(234,179,8,0.08)", border: "rgba(234,179,8,0.25)" },
                   { label: "Corporate Registration", status: "Registered", color: "#22c55e", bg: "rgba(34,197,94,0.08)", border: "rgba(34,197,94,0.25)" },
-                  { label: "PolygonScan Verification", status: "On-Chain Verified", color: "#8247E5", bg: "rgba(130,71,229,0.08)", border: "rgba(130,71,229,0.25)" },
+                  { label: "PolygonScan Source Verification", status: "Source verified — not an audit", color: "#8247E5", bg: "rgba(130,71,229,0.08)", border: "rgba(130,71,229,0.25)" },
                 ].map((item) => (
                   <div key={item.label} className="flex items-center justify-between rounded-xl px-4 py-3" style={{ background: item.bg, border: `1px solid ${item.border}` }}>
                     <span className="text-xs text-zinc-400">{item.label}</span>
@@ -327,7 +274,7 @@ export default function LegalPage() {
 
                 {/* PolygonScan Link */}
                 <a
-                  href={POLYGONSCAN_ADDRESS}
+                  href="https://polygonscan.com/address/0xA61aA3460561A91A7402A3F32413e7253fE75bDa#code"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center justify-between rounded-xl px-4 py-3 transition-all hover:opacity-80"
@@ -375,7 +322,7 @@ export default function LegalPage() {
                   </div>
                 </div>
                 <a
-                  href={`https://polygonscan.com/address/${c.addr}`}
+                  href={c.label === "OKBOND Token" ? "https://polygonscan.com/address/0xA61aA3460561A91A7402A3F32413e7253fE75bDa#code" : "https://polygonscan.com/address/0x5bc55d4b347e39b986864e28604ddca5de6357b7#code"}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-1.5 text-xs font-semibold whitespace-nowrap hover:opacity-80 transition-opacity"

@@ -22,8 +22,8 @@ const UTILITIES = [
   {
     icon: Ticket,
     title: "Lottery Entry",
-    subtitle: "Capital Protected Participation",
-    desc: "Buy Lottery entries with full capital protection. Every $10 ticket is 100% refundable via smart contract.",
+    subtitle: "Lottery-only conditional refund",
+    desc: "Lottery contract claimRefund() is available only after winner selection is complete, to a nonwinner with a recorded deposit; it pays the full recorded deposit. This is conditional, not automatic or guaranteed. A proposed 90/10 model is not operational.",
     badge: "Live",
     badgeColor: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
     glow: "hover:shadow-[0_0_28px_rgba(52,211,153,0.12)]",
@@ -40,8 +40,8 @@ const UTILITIES = [
   {
     icon: Building2,
     title: "Real Estate Shares",
-    subtitle: "Orakzai Properties Backing",
-    desc: "Token holders gain fractional digital backing by real estate assets under the Orakzai Properties portfolio.",
+    subtitle: "Planned property concept",
+    desc: "A future concept only. No verified real-asset backing or currently available fractional property ownership is represented.",
     badge: "Q3 2026",
     badgeColor: "bg-primary/20 text-primary border-primary/30",
     glow: "hover:shadow-[0_0_28px_rgba(234,179,8,0.12)]",
@@ -117,8 +117,7 @@ export default function TokenDetails({ provider: _provider }: TokenDetailsProps)
             </span>
           </h2>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto leading-relaxed">
-            One token. Multiple real-world utilities. Built on Polygon PoS with full
-            transparency, on-chain governance, and capital protection.
+            A Polygon PoS token project with proposed ecosystem utilities. No capital protection is provided for OKBOND, staking, rewards, utilities, or other features.
           </p>
         </motion.div>
 
@@ -163,7 +162,7 @@ export default function TokenDetails({ provider: _provider }: TokenDetailsProps)
                 </span>
               </div>
               <p className="text-[11px] text-muted-foreground/60 font-mono mb-5">
-                Verified on PolygonScan · Chainlink price feed ready · Audited
+                Exact Match source verified on PolygonScan · Verification is not an audit
               </p>
 
               {/* Address display */}

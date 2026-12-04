@@ -1,134 +1,65 @@
 {
   "name": "Orakzai Bond",
   "short_name": "OKBOND",
-  "description": "World's first capital-protected decentralized bond on Polygon. Real-asset backed DeFi by Faisal Orakzai.",
+  "description": "Explore Orakzai Bond (OKBOND), a digital-asset project on Polygon with token information, ecosystem concepts, and risk disclosures.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "display_override": [
-    "standalone",
-    "minimal-ui",
-    "browser"
-  ],
+  "display_override": ["standalone", "minimal-ui", "browser"],
   "orientation": "portrait",
   "background_color": "#05060A",
   "theme_color": "#BF953F",
-  "categories": [
-    "finance",
-    "crypto",
-    "defi",
-    "blockchain"
-  ],
+  "categories": ["finance", "crypto", "defi", "blockchain"],
   "lang": "en",
   "dir": "ltr",
   "id": "orakzai-bond",
   "icons": [
-    {
-      "src": "/okbond-logo.png",
-      "sizes": "72x72",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "/okbond-logo.png",
-      "sizes": "96x96",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "/okbond-logo.png",
-      "sizes": "128x128",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "/okbond-logo.png",
-      "sizes": "144x144",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "/okbond-logo.png",
-      "sizes": "152x152",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "/okbond-logo.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "/okbond-logo.png",
-      "sizes": "384x384",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "/okbond-logo.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
-    }
+    { "src": "/okbond-logo.png", "sizes": "72x72", "type": "image/png", "purpose": "any" },
+    { "src": "/okbond-logo.png", "sizes": "96x96", "type": "image/png", "purpose": "any" },
+    { "src": "/okbond-logo.png", "sizes": "128x128", "type": "image/png", "purpose": "any" },
+    { "src": "/okbond-logo.png", "sizes": "144x144", "type": "image/png", "purpose": "any" },
+    { "src": "/okbond-logo.png", "sizes": "152x152", "type": "image/png", "purpose": "any" },
+    { "src": "/okbond-logo.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/okbond-logo.png", "sizes": "384x384", "type": "image/png", "purpose": "any" },
+    { "src": "/okbond-logo.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
   ],
   "screenshots": [
     {
       "src": "/opengraph.jpg",
-      "sizes": "1200x630",
+      "sizes": "1200x675",
       "type": "image/jpeg",
-      "label": "Orakzai Bond OKBOND Platform",
+      "label": "Orakzai Bond project artwork",
       "form_factor": "wide"
     }
   ],
   "shortcuts": [
     {
-      "name": "Buy OKBOND",
-      "short_name": "Buy",
-      "description": "Purchase OKBOND tokens in the ICO",
+      "name": "OKBOND Services",
+      "short_name": "Services",
+      "description": "Browse project service concepts and availability information.",
       "url": "/services",
-      "icons": [
-        {
-          "src": "/okbond-logo.png",
-          "sizes": "96x96"
-        }
-      ]
+      "icons": [{ "src": "/okbond-logo.png", "sizes": "96x96" }]
     },
     {
       "name": "Staking",
       "short_name": "Stake",
-      "description": "Stake OKBOND and earn sovereign yield",
+      "description": "Review the OKBOND staking interface, terms, and risks.",
       "url": "/staking",
-      "icons": [
-        {
-          "src": "/okbond-logo.png",
-          "sizes": "96x96"
-        }
-      ]
+      "icons": [{ "src": "/okbond-logo.png", "sizes": "96x96" }]
     },
     {
       "name": "Dashboard",
       "short_name": "Dashboard",
-      "description": "View your OKBOND portfolio",
+      "description": "View available OKBOND account and on-chain information.",
       "url": "/dashboard",
-      "icons": [
-        {
-          "src": "/okbond-logo.png",
-          "sizes": "96x96"
-        }
-      ]
+      "icons": [{ "src": "/okbond-logo.png", "sizes": "96x96" }]
     },
     {
       "name": "Faisal Orakzai",
       "short_name": "Founder",
-      "description": "Learn about the founder of Orakzai Bond",
+      "description": "Learn about the founder of Orakzai Bond.",
       "url": "/faisal-orakzai",
-      "icons": [
-        {
-          "src": "/faisal-orakzai.jpg",
-          "sizes": "96x96"
-        }
-      ]
+      "icons": [{ "src": "/faisal-orakzai.jpg", "sizes": "96x96" }]
     }
   ],
   "related_applications": [],

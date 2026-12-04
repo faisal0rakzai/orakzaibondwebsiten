@@ -23,31 +23,31 @@ const TOKEN_SPECS = [
   },
   {
     icon: <CheckCircle2 className="w-6 h-6" />,
-    label: "Security Lock-up",
+    label: "Project-Described Lock-up",
     value: "60 Days",
-    detail: "Smart Contract Governed",
+    detail: "Check current terms and deployed code",
   },
 ];
 
 const FEATURES = [
   {
-    title: "Smart Contract Audited",
-    description: "Verified and secured by professional smart contract auditors. Full transparency and security for all token holders.",
+    title: "Published Token Source",
+    description: "PolygonScan marks the token source Exact Match. This confirms a source-code match, not an independent security audit or a safety guarantee.",
     icon: "🔐",
   },
   {
     title: "No Inflation",
-    description: "Fixed supply of 10M OKBOND ensures scarcity and long-term value preservation for investors.",
+    description: "The project describes a 10 million token supply. Supply does not establish scarcity, market demand, or future value.",
     icon: "📊",
   },
   {
-    title: "60-Day Security Lock",
-    description: "Smart contract-governed security lock-up period ensures stability and prevents sudden market manipulation.",
+    title: "60-Day Lock-up Information",
+    description: "A 60-day lock-up is described in project information. Verify live terms and contract behavior; it does not ensure price stability or prevent loss.",
     icon: "⏱️",
   },
   {
     title: "Polygon Network",
-    description: "Built on Polygon PoS for fast, low-cost transactions with enterprise-grade security and scalability.",
+    description: "The token is deployed on Polygon PoS. Network choice does not establish contract safety, liquidity, or token value.",
     icon: "🌐",
   },
 ];
@@ -91,7 +91,7 @@ export default function Token() {
             </span>
           </h2>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-            A fixed-supply, audited smart contract on Polygon PoS — engineered for scarcity, security, and sustainable value.
+            OKBOND is a digital token on Polygon PoS. PolygonScan marks its source Exact Match; source verification is not a security audit. Token value and principal are not protected.
           </p>
         </motion.div>
 
@@ -185,7 +185,7 @@ export default function Token() {
           </div>
         </div>
 
-        {/* Security & Audit Section */}
+        {/* Source Verification & Risk Section */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -205,13 +205,13 @@ export default function Token() {
               </div>
               <div className="flex-1">
                 <h3 className="text-2xl font-black text-foreground mb-2">
-                  Audited Smart Contract
+                  Published Token Source
                 </h3>
                 <p className="text-muted-foreground mb-4">
-                  All OKBOND smart contracts have been professionally audited and verified for security, transparency, and compliance. Our audit report is publicly available for full transparency.
+                  PolygonScan marks the OKBOND token source as Exact Match. This is source-code verification, not an independent security audit, vulnerability assessment, or safety certification. Digital assets and smart-contract interactions involve risk.
                 </p>
                 <motion.a
-                  href="https://drive.google.com/file/d/1T_isI9xvQQr_Mbkt1YyBvNF4kLUOcVgj/view?usp=drivesdk"
+                  href="https://polygonscan.com/address/0xA61aA3460561A91A7402A3F32413e7253fE75bDa#code"
                   target="_blank"
                   rel="noopener noreferrer"
                   whileHover={{ scale: 1.05, boxShadow: "0 0 40px rgba(234,179,8,0.5)" }}
@@ -222,7 +222,7 @@ export default function Token() {
                   }}
                 >
                   <div className="absolute inset-0 bg-gradient-to-r from-primary/0 via-white/10 to-primary/0 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                  <span className="relative z-10">Download Audit Report</span>
+                  <span className="relative z-10">View source on PolygonScan</span>
                   <ExternalLink className="w-4 h-4 relative z-10" />
                 </motion.a>
               </div>
@@ -238,7 +238,7 @@ export default function Token() {
           className="mt-20 text-center"
         >
           <p className="text-muted-foreground text-lg mb-6">
-            Ready to secure your position in the Orakzai Bond ecosystem?
+            Review the OKBOND project information and consider the risks before interacting.
           </p>
           <motion.a
             href="/services"
@@ -250,7 +250,7 @@ export default function Token() {
             }}
           >
             <div className="absolute inset-0 bg-gradient-to-r from-primary/0 via-white/10 to-primary/0 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-            <span className="relative z-10">Buy OKBOND Now</span>
+            <span className="relative z-10">Explore project information</span>
           </motion.a>
         </motion.div>
       </div>

@@ -32,7 +32,7 @@ const TOKENOMICS_DATA = [
     value: 12,
     amount: "1,200,000",
     color: "#BF953F",
-    description: "AI infrastructure · Smart contracts · Security audits",
+    description: "AI infrastructure · Smart contracts · Proposed security reviews",
   },
   {
     name: "Team & Advisors",
@@ -54,45 +54,45 @@ const UTILITY_DRIVERS = [
   {
     icon: <Zap className="w-6 h-6" />,
     title: "Limited Supply, Massive Ecosystem",
-    description: "With only 10 Million tokens and Global Sovereign Infrastructure using OKBOND, the scarcity will drive long-term value.",
+    description: "The project describes a 10 million total supply. Supply alone does not establish scarcity, demand, or future token value.",
   },
   {
     icon: <Repeat className="w-6 h-6" />,
-    title: "Buy-Back & Burn Mechanism",
-    description: "A portion of profits from the Orakzai Group’s integrated projects will be used to buy back and stabilize the token value.",
+    title: "Proposed Buy-Back & Burn Concept",
+    description: "Project material describes a possible buy-back concept. Funding, implementation, and any effect on token price are not guaranteed.",
   },
   {
     icon: <Shield className="w-6 h-6" />,
-    title: "High-Utility Staking",
-    description: "Holding OKBOND gives exclusive access to the Mega Lottery, Staking Rewards, and priority investment in Orakzai Properties.",
+    title: "Staking & Utility Concepts",
+    description: "Project materials describe staking, Lottery, and property-related concepts. Availability, access, terms, and rewards are not guaranteed; token and staking value are not protected.",
   },
   {
     icon: <Lock className="w-6 h-6" />,
-    title: "Capital Protection",
-    description: "Unlike other volatile coins, OKBOND is backed by a Capital-Retention Model, making it a safer haven for long-term holders.",
+    title: "Token Risk Information",
+    description: "OKBOND is a digital token; no capital-retention guarantee, real-asset backing, or protection for holders is represented.",
   },
 ];
 
 const TRANSPARENCY_POINTS = [
   {
     icon: "📉",
-    title: "Scarcity Drives Value",
-    description: "With only 10M total supply and exclusive public allocation, OKBOND maintains extreme scarcity for sustained demand.",
+    title: "Published Supply Information",
+    description: "Project documents describe a 10 million total supply. Supply figures do not predict demand, price, or investor outcomes.",
   },
   {
     icon: "🔒",
-    title: "12-Month Team Lock-up",
-    description: "A significant portion of team tokens is locked for 12 months via smart contract, ensuring zero market flooding.",
+    title: "Team Lock-up Information",
+    description: "Project documents describe a 12-month team lock-up. Verify applicable terms and deployed enforcement; this does not ensure market stability or prevent loss.",
   },
   {
     icon: "💰",
-    title: "Liquidity Assurance",
-    description: "20% of tokens are dedicated to the Liquidity Pool, providing a stable foundation for all traders and investors.",
+    title: "Liquidity Allocation",
+    description: "The published allocation model lists 20% for liquidity. This does not establish current liquidity, market depth, or price stability.",
   },
   {
     icon: "🌱",
-    title: "Sustainable Growth",
-    description: "20% dedicated to community and ecosystem ensures continuous development and real-world utility.",
+    title: "Community & Ecosystem Allocation",
+    description: "The published allocation model lists 20% for community and ecosystem. Future development, partnerships, and utility are not guaranteed.",
   },
 ];
 
@@ -326,7 +326,7 @@ export default function Tokenomics() {
               Token Utility & Demand Drivers
             </h3>
             <p className="text-muted-foreground text-lg max-w-3xl mx-auto">
-              OKBOND is engineered to be more than just a token; it's the fuel for a massive, multi-industry ecosystem.
+              Project documents describe proposed token utilities and ecosystem concepts; live features, access, and availability depend on confirmed terms and implementation.
             </p>
           </motion.div>
 
@@ -381,15 +381,15 @@ export default function Tokenomics() {
               </div>
               <div>
                 <h3 className="text-2xl font-black text-foreground mb-3">
-                  Transparency Note: Scarcity as a Value Driver
+                  Tokenomics Information & Limitations
                 </h3>
                 <p className="text-muted-foreground text-lg leading-relaxed mb-4">
-                  With a fixed total supply of 10 million tokens and strategic lock-ups, scarcity is the primary mechanism for value preservation. This proven economic principle ensures that early believers benefit from limited supply. The majority of tokens are strategically allocated to staking, ecosystem growth, and liquidity — all designed for sustainable long-term value.
+                  The allocation figures shown here reflect project documentation and are not a guarantee of current on-chain balances, liquidity, price, or future value. Verify applicable token terms and live contract information before interacting.
                 </p>
                 <p className="text-primary font-semibold">
-                  ✓ Fixed supply ensures zero inflation
-                  <br />✓ 12-month Team Lock-up prevents market flooding
-                  <br />✓ 20% Liquidity Pool for market stability
+                  ✓ Published total supply: 10 million
+                  <br />✓ Project-described 12-month team lock-up; verify enforcement
+                  <br />✓ Published 20% liquidity allocation; not a liquidity guarantee
                 </p>
               </div>
             </div>
@@ -447,7 +447,7 @@ export default function Tokenomics() {
           className="text-center"
         >
           <p className="text-muted-foreground text-lg mb-6">
-            Secure your position in the OKBOND ecosystem today.
+            Review OKBOND information and risks before interacting.
           </p>
           <motion.a
             href="/services"

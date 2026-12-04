@@ -205,18 +205,17 @@ export default function RulesPage() {
               Refund <span className="text-primary">Conditions</span>
             </h2>
             <p className="text-muted-foreground leading-relaxed mb-6 max-w-3xl">
-              The OKBOND Lottery is unique in its capital protection mechanism. Non-winners are entitled
-              to a full refund of their entry fee.
+              The current contract permits a non-winner to claim their full recorded deposit only after winner selection, if the caller has a recorded deposit. A proposed 90% eligible participation capital refund with 10% non-refundable is not implemented or guaranteed.
             </p>
           </Reveal>
-          <Clause n="2.1" title="Automatic Eligibility">
-            <p>All participants who are not selected as winners in a given Lottery round are automatically eligible to claim a 100% refund of their entry fee (e.g., 50 OKBOND).</p>
+          <Clause n="2.1" title="Claim Eligibility">
+            <p>A caller can claim only after winner selection is complete, if the caller was not selected as a winner and has a recorded deposit. The contract transfers that caller’s full recorded deposit; it does not calculate a 90% refund or deduct 10%.</p>
           </Clause>
           <Clause n="2.2" title="Claiming Process">
-            <p>Refunds are not automatically sent to your wallet. You must manually trigger the refund by calling the <code className="text-primary/80 bg-primary/10 px-1.5 py-0.5 rounded text-xs">claimRefund()</code> function on the smart contract after the round has concluded.</p>
+            <p>Refunds are not automatically sent. An eligible caller must manually call the <code className="text-primary/80 bg-primary/10 px-1.5 py-0.5 rounded text-xs">claimRefund()</code> function on the smart contract once winner selection is complete.</p>
           </Clause>
-          <Clause n="2.3" title="No Expiry">
-            <p>There is no time limit for claiming your refund. Your tokens remain secured in the smart contract until you choose to withdraw them.</p>
+          <Clause n="2.3" title="Proposed Refund Model">
+            <p>The proposed 90/10 model is not operational or guaranteed and applies only to Lottery; it provides no capital protection for token, staking, rewards, utilities, or other features.</p>
           </Clause>
         </section>
       </main>

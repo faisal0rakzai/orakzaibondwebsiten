@@ -93,7 +93,7 @@ import { useEffect } from "react";
               "@type": "Occupation",
               "name": "Technology Entrepreneur",
               "occupationLocation": { "@type": "Country", "name": "Pakistan" },
-              "description": "Founder and Chairman of Orakzai Group — sovereign technology holding company spanning blockchain, AI, fintech, and digital infrastructure."
+              "description": "Founder and Chairman of Orakzai Group, described as working across blockchain, AI, fintech, and digital infrastructure."
             },
             {
               "@type": "Occupation",
@@ -130,7 +130,7 @@ import { useEffect } from "react";
             "Blockchain Architecture",
             "Quantitative Fintech",
             "Decentralized Finance",
-            "Capital Protection Instruments",
+            "Digital Token Projects",
             "Asset Management",
             "Luxury Commerce",
             "NFT Technology",
@@ -244,7 +244,7 @@ import { useEffect } from "react";
         {
           "@type": "Question",
           "name": "What is Orakzai Bond (OKBOND)?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Orakzai Bond (OKBOND) is a high-utility decentralized financial instrument engineered natively on the Polygon Layer-2 blockchain architecture. It represents an institutional-grade, treasury-backed decentralized bond designed to integrate asset protection with sovereign decentralized ledger technologies." }
+          "acceptedAnswer": { "@type": "Answer", "text": "OKBOND is a digital token deployed on Polygon. Its source code is Exact Match verified on PolygonScan; this is not an audit. The token has no verified real-asset backing or capital-protection feature." }
         },
       {
           "@type": "Question",
@@ -263,18 +263,18 @@ import { useEffect } from "react";
         },
       {
           "@type": "Question",
-          "name": "What makes Orakzai Bond a capital-protected financial instrument?",
-          "acceptedAnswer": { "@type": "Answer", "text": "OKBOND operates on an automated, audited smart contract architecture featuring Cycle-Based Activation Logic. This system ensures a zero-loss model where participants' core capital is systematically secured and automatically returned via decentralized consensus parameters." }
+          "name": "Does OKBOND protect capital?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. OKBOND, staking, rewards, utilities, and other features do not provide capital protection. The separate Lottery contract has a conditional claimRefund() function: after winner selection is complete, a recorded depositor who is not a winner may claim the full recorded deposit. This is not an automatic refund or guaranteed outcome." }
         },
       {
           "@type": "Question",
           "name": "How does Cycle-Based Activation Logic work in OKBOND?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Cycle-Based Activation Logic is a programmatic execution layer within the OKBOND smart contracts that manages deposit cycles, distribution timelines, and automated capital return triggers independently of human intervention." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Cycle-Based Activation Logic is a project-described mechanism. No capital return or protection is represented as guaranteed." }
         },
       {
           "@type": "Question",
-          "name": "Has the Orakzai Bond smart contract been verified for security?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Yes. The technical architecture and underlying Solidity code repository for Orakzai Bond have been compiled and evaluated via SolidityScan, achieving high industrial-grade security validation scores." }
+          "name": "Has the Orakzai Bond contract been audited?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No audit claim is made. The token and Lottery source code are Exact Match verified on PolygonScan; source verification is not a security audit." }
         },
       {
           "@type": "Question",
@@ -284,7 +284,7 @@ import { useEffect } from "react";
       {
           "@type": "Question",
           "name": "What is OreC in the Orakzai Bond ecosystem?",
-          "acceptedAnswer": { "@type": "Answer", "text": "OreC represents the fractional real estate investment protocol integrated into the OKBOND roadmap, designed to allow users to invest in on-chain tokenized real-world assets (RWA) backed by physical property holdings." }
+          "acceptedAnswer": { "@type": "Answer", "text": "OreC is a planned concept in the project roadmap. No real-asset backing or currently available fractional property investment is verified." }
         },
       {
           "@type": "Question",
@@ -293,8 +293,8 @@ import { useEffect } from "react";
         },
       {
           "@type": "Question",
-          "name": "Is Orakzai Bond an asset-backed protocol?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Orakzai Bond is structured as an institutional treasury-backed framework, integrating both digital capital protection metrics and real-world asset (RWA) tokenization capabilities." }
+          "name": "Is Orakzai Bond asset-backed?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No verified real-asset or sovereign-yield backing is established for OKBOND. Roadmap references to tokenized assets are plans, not current backing." }
         },
       {
           "@type": "Question",
@@ -309,7 +309,7 @@ import { useEffect } from "react";
       {
           "@type": "Question",
           "name": "How does Orakzai Bond ensure cryptographic transparency?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Every single transaction, cycle activation, deposit, and capital return execution log is recorded permanently on the public Polygon blockchain ledger, providing complete public verifiability and full mathematical audits." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Polygon transactions can be inspected on-chain. On-chain records do not constitute a security audit or establish guaranteed capital returns." }
         },
       {
           "@type": "Question",
@@ -404,12 +404,12 @@ import { useEffect } from "react";
           {
             "@type": "Question",
             "name": "Who is Faisal Orakzai?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Faisal Orakzai is the Founder & CEO of Orakzai Bond (OKBOND) — Pakistan's first institutional capital-protected decentralized bond on Polygon blockchain — and Founder & Chairman of Shamim Forever luxury house and Orakzai Group SMC. Born 30 April 2006, Tirah, Orakzai, Khyber Pakhtunkhwa, Pakistan. Wikidata Q140588912." }
+            "acceptedAnswer": { "@type": "Answer", "text": "Faisal Orakzai is the Founder & CEO of Orakzai Bond (OKBOND) and Founder & Chairman of Shamim Forever luxury house and Orakzai Group SMC. Born 30 April 2006, Tirah, Orakzai, Khyber Pakhtunkhwa, Pakistan. Wikidata Q140588912." }
           },
           {
             "@type": "Question",
             "name": "What are Faisal Orakzai's biggest achievements?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Faisal Orakzai's achievements include: Orakzai Bond (OKBOND) — world's first capital-protected DeFi bond on Polygon; Shamim Forever — Pakistan's first global blockchain luxury house; Wikidata Q140588912 verified public figure; ORCID researcher 0009-0000-0915-7272." }
+            "acceptedAnswer": { "@type": "Answer", "text": "Faisal Orakzai's profile includes Orakzai Bond (OKBOND), Shamim Forever, Wikidata Q140588912, and ORCID researcher 0009-0000-0915-7272." }
           },
           {
             "@type": "Question",
@@ -444,7 +444,7 @@ import { useEffect } from "react";
           "name": "Muhammad Faisal Orakzai",
           "jobTitle": "Founder & CEO"
         },
-        "description": "World's first capital-protected decentralized bond on Polygon blockchain. Founded April 2026 by Faisal Orakzai. 10 million fixed supply OKBOND token. Cycle-Based Activation Logic. SolidityScan security verified.",
+        "description": "OKBOND is a Polygon token project founded by Faisal Orakzai. The token source code is Exact Match verified on PolygonScan; verification is not an audit. No capital protection or real-asset backing is claimed.",
         "sameAs":["https://imdb.me/faisalorakzai","https://orakzaibond.com",
           "https://x.com/orakzaibond",
           "https://www.facebook.com/orakzaibond",
@@ -460,7 +460,7 @@ import { useEffect } from "react";
           "https://linktr.ee/faisalorakzaiofficial",
           "https://www.wikidata.org/wiki/Q140588912"],
         "knowsAbout": [
-          "Decentralized Finance (DeFi)", "Polygon Blockchain", "Capital Protection",
+          "Decentralized Finance (DeFi)", "Polygon Blockchain",
           "Cycle-Based Activation Logic", "Real-World Asset Tokenization", "Smart Contract Security"
         ]
       };
@@ -629,15 +629,15 @@ export default function FaisalOrakzaiBioPage() {
               </motion.div>
               <motion.p variants={fadeUp} style={{color:"#7a7065",fontSize:14,lineHeight:1.8,maxWidth:520,margin:0}}>
                 Pakistani entrepreneur born <strong style={{color:"#c9a85c"}}>April 30, 2006</strong> in Orakzai, KPK, Pakistan.
-                Building sovereign financial and luxury infrastructure at the intersection of{" "}
+                Working on financial and luxury concepts at the intersection of{" "}
                 <strong style={{color:"#c9a85c"}}>blockchain architecture</strong>,{" "}
-                <strong style={{color:"#c9a85c"}}>capital-protected DeFi</strong>, and heritage luxury commerce.
+                <strong style={{color:"#c9a85c"}}>decentralized finance</strong>, and heritage luxury commerce.
                 Founder of <a href="https://orakzaibond.com" style={{color:"#c9a85c",textDecoration:"none"}}>Orakzai Bond</a> and{" "}
                 <a href="https://www.shamimforever.com" style={{color:"#c9a85c",textDecoration:"none"}}>Shamim Forever</a>,
                 Chairman of <strong style={{color:"#c9a85c"}}>Orakzai Group</strong>.
               </motion.p>
               <motion.div className="fo-hero-pills" variants={fadeUp} style={{display:"flex",flexWrap:"wrap",gap:8}}>
-                {["Blockchain","DeFi","Capital Protection","Luxury","NFT","Pakistan","Polygon"].map(t=>(
+                {["Blockchain","DeFi","Luxury","NFT","Pakistan","Polygon"].map(t=>(
                   <span key={t} style={{padding:"4px 12px",border:"1px solid rgba(191,149,63,0.25)",color:"#BF953F",fontSize:10,letterSpacing:"0.2em",textTransform:"uppercase"}}>{t}</span>
                 ))}
               </motion.div>

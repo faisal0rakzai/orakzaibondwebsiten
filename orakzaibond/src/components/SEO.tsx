@@ -13,7 +13,7 @@ import { useEffect } from "react";
   const SITE_NAME = "Orakzai Bond";
   const DEFAULT_TITLE = "Orakzai Bond (OKBOND) | Blockchain Platform on Polygon";
   const DEFAULT_DESC =
-    "Explore Orakzai Bond (OKBOND), a blockchain project on Polygon with public token information, ecosystem pages, founder profile, documents, and smart-contract references.";
+    "Explore Orakzai Bond (OKBOND), a digital-asset project on Polygon. Review token information, ecosystem concepts, contract sources, and risk disclosures.";
   const DEFAULT_OG_IMAGE = "https://orakzaibond.com/opengraph.jpg";
   const BASE_URL = "https://orakzaibond.com";
 
@@ -88,11 +88,13 @@ import { useEffect } from "react";
       setMeta("og:title", fullTitle, "property");
       setMeta("og:description", desc, "property");
       setMeta("og:image", ogImage, "property");
+      setMeta("og:image:alt", "Orakzai Bond project artwork", "property");
       setMeta("og:url", canon, "property");
       setMeta("og:type", ogType, "property");
       setMeta("twitter:title", fullTitle);
       setMeta("twitter:description", desc);
       setMeta("twitter:image", ogImage);
+      setMeta("twitter:image:alt", "Orakzai Bond project artwork");
 
       if (structuredData) {
         setLD("dynamic-ld", structuredData);
@@ -178,27 +180,27 @@ import { useEffect } from "react";
       ogType: "profile",
     },
     about: {
-      title: "About Orakzai Bond — OKBOND | Pakistan's DeFi Revolution",
+      title: "About Orakzai Bond — Project Information",
       description:
         "Learn about Orakzai Bond (OKBOND), its mission, technology, ecosystem, and public information on Polygon.",
       canonical: BASE_URL + "/about",
     },
     token: {
-      title: "OKBOND Token — Tokenomics & Capital Protection on Polygon",
+      title: "OKBOND Token — Information & Contract on Polygon",
       description:
         "Explore OKBOND token information, Polygon contract references, token utility, and public project documentation.",
       canonical: BASE_URL + "/token",
     },
     tokenomics: {
-      title: "Tokenomics — OKBOND Token Distribution & Bond Economics",
+      title: "Tokenomics — OKBOND Published Allocation Information",
       description:
-        "Detailed OKBOND tokenomics: token distribution, vesting schedules, supply mechanics, and the capital protection model of Orakzai Bond.",
+        "Review the project's published OKBOND supply, distribution, vesting schedules, and token information. Token value and returns are not guaranteed.",
       canonical: BASE_URL + "/tokenomics",
     },
     staking: {
-      title: "OKBOND Staking — Earn Sovereign Yield | Capital-Protected",
+      title: "OKBOND Staking — Participation Information & Risks",
       description:
-        "Explore the OKBOND staking interface on Polygon, including wallet connection, staking information, and participation details.",
+        "Explore the OKBOND staking interface and participation information. Staking rewards are not guaranteed, and token value or principal is not protected.",
       canonical: BASE_URL + "/staking",
     },
     ico: {
@@ -208,15 +210,15 @@ import { useEffect } from "react";
       canonical: BASE_URL + "/services",
     },
     dashboard: {
-      title: "Dashboard — OKBOND Portfolio & Real-Time Analytics",
+      title: "Dashboard — OKBOND Account Information",
       description:
-        "View your OKBOND holdings, staking rewards, and vault performance. Real-time blockchain data on the Orakzai Bond decentralized dashboard.",
+        "Review available OKBOND account and on-chain information. Data may be delayed or unavailable; rewards, liquidity, and token value are not guaranteed.",
       canonical: BASE_URL + "/dashboard",
     },
     roadmap: {
       title: "Roadmap — Orakzai Bond OKBOND Development Milestones",
       description:
-        "Track OKBOND milestones, upcoming features, and the journey to becoming the sovereign DeFi bond protocol on Polygon.",
+        "Review OKBOND project milestones and planned features. Roadmap items are forward-looking and subject to change.",
       canonical: BASE_URL + "/roadmap",
     },
     community: {
@@ -226,27 +228,27 @@ import { useEffect } from "react";
       canonical: BASE_URL + "/community",
     },
     communityHub: {
-      title: "Community Hub — OKBOND Discussions & Social Trading",
+      title: "Community Hub — OKBOND Project Discussions",
       description:
-        "Orakzai Bond Community Hub — share ideas, discuss OKBOND trading strategies, and connect with fellow DeFi investors on Polygon.",
+        "Orakzai Bond community information and project discussions. Participation in digital assets involves risk.",
       canonical: BASE_URL + "/community-hub",
     },
     ambassador: {
       title: "Ambassador Program — Represent Orakzai Bond Globally",
       description:
-        "Become an Orakzai Bond ambassador. Represent OKBOND in your region, earn rewards, and help grow Pakistan's first capital-protected DeFi protocol.",
+        "Review the proposed Orakzai Bond ambassador program. Eligibility, terms, rewards, and availability depend on published program rules; rewards are not guaranteed.",
       canonical: BASE_URL + "/ambassador",
     },
     winners: {
       title: "Winners — OKBOND Lottery & Community Rewards",
       description:
-        "Orakzai Bond community lottery winners and reward distributions. View past OKBOND prize distributions and upcoming draws.",
+        "Orakzai Bond winner announcements and Lottery information. Past results do not predict future outcomes; participation involves risk.",
       canonical: BASE_URL + "/winners",
     },
     lottery: {
       title: "Lottery — OKBOND Community Prize Draws by Orakzai Bond",
       description:
-        "Review OKBOND lottery mechanics, live Polygon contract data, entry terms, and refund eligibility. On-chain participation involves smart-contract and transaction risk.",
+        "Review Lottery eligibility and contract behavior. The current conditional claim returns the full recorded deposit; the proposed 90/10 model is not implemented.",
       canonical: BASE_URL + "/lottery",
     },
     press: {
@@ -256,7 +258,7 @@ import { useEffect } from "react";
       canonical: BASE_URL + "/press",
     },
     documents: {
-      title: "Documents — Whitepaper, Audit & Legal | Orakzai Bond",
+      title: "Documents — Whitepaper, Project Information & Legal | Orakzai Bond",
       description:
         "Official Orakzai Bond documents, including the whitepaper, project information, tokenomics material, and legal disclosures.",
       canonical: BASE_URL + "/documents",
@@ -281,33 +283,33 @@ import { useEffect } from "react";
       ogImage: "https://orakzaibond.com/opengraph.jpg",
     },
     vault: {
-      title: "Vault — OKBOND Capital Reserve & Real Asset Backing",
+      title: "Vault — Reserve Information & Disclosure",
       description:
-        "Explore the Orakzai Bond vault page, stated allocation information, Polygon contract references, and public transparency records.",
+        "Review reserve-related project information and risk disclosures. No independent reserve attestation or real-asset backing is established here.",
       canonical: BASE_URL + "/vault",
     },
     guide: {
-      title: "Guide — How to Use Orakzai Bond OKBOND Platform",
+      title: "User Guide — Orakzai Bond OKBOND Platform",
       description:
-        "Step-by-step guide to buying, staking, and managing OKBOND tokens on Orakzai Bond. Web3 wallet setup and DeFi investment guide.",
+        "User information for connecting a wallet and navigating the OKBOND interface. Digital-asset transactions and token value involve risk.",
       canonical: BASE_URL + "/guide",
     },
     rules: {
       title: "Rules — Orakzai Bond OKBOND Community & Platform Rules",
       description:
-        "Official rules and guidelines for participating in the Orakzai Bond (OKBOND) platform, community, and lottery programs.",
+        "Project and Lottery rules, including eligibility and risk disclosures. The proposed 90/10 Lottery refund model is not implemented or guaranteed.",
       canonical: BASE_URL + "/rules",
     },
     security: {
       title: "Security — Orakzai Bond OKBOND Smart Contract Safety",
       description:
-        "Read the Orakzai Bond security information, smart-contract references, Polygon network details, and public risk disclosures.",
+        "Inspect PolygonScan source verification and risk disclosures. Source verification is not an independent security audit; no Lottery audit is submitted.",
       canonical: BASE_URL + "/security",
     },
     system: {
       title: "System — Orakzai Bond OKBOND Platform Status & Metrics",
       description:
-        "Live system status, on-chain metrics, and Orakzai Bond OKBOND platform performance data on Polygon blockchain.",
+        "Available system information and on-chain metrics for the Orakzai Bond project. Data availability and accuracy may vary.",
       canonical: BASE_URL + "/system",
     },
     registry: {

@@ -4,38 +4,38 @@ import { ShieldCheck, RotateCcw, Droplets } from "lucide-react";
 const CARDS = [
   {
     icon: ShieldCheck,
-    title: "Asset Protection",
-    desc: "Every entry token is locked inside our audited smart contract for the full duration of the Lottery. No admin can touch them — the contract holds sole custody until the draw is complete.",
+    title: "Lottery Contract Overview",
+    desc: "The Lottery contract source is Exact Match verified on PolygonScan, not audited. Review the deployed contract and its actual rules; this concept makes no custody or protection promise.",
     accent: "from-primary/20 to-primary/5",
     border: "border-primary/30",
     glow: "shadow-primary/20",
     iconBg: "bg-primary/15 border-primary/30",
     iconColor: "text-primary",
-    tag: "Smart Contract Custody",
+    tag: "Lottery contract details",
     tagColor: "bg-primary/15 border-primary/25 text-primary",
   },
   {
     icon: RotateCcw,
-    title: "Smart Contract Refund",
-    desc: "Didn't win? No problem. If you're not selected as a winner, all of your entry tokens are automatically returned to your wallet by the smart contract — instantly, with zero deductions.",
+    title: "Conditional Lottery Refund",
+    desc: "Lottery-only: claimRefund() requires winner selection to be complete, the caller to be a nonwinner, and a recorded deposit. If eligible, it pays the full recorded deposit. It is a claim, not an automatic refund; no 90/10 model is currently operational.",
     accent: "from-emerald-500/15 to-emerald-500/5",
     border: "border-emerald-500/35",
     glow: "shadow-emerald-500/20",
     iconBg: "bg-emerald-500/15 border-emerald-500/30",
     iconColor: "text-emerald-400",
-    tag: "Zero Risk · Auto Refund",
+    tag: "Conditional Lottery claim",
     tagColor: "bg-emerald-500/15 border-emerald-500/25 text-emerald-400",
   },
   {
     icon: Droplets,
-    title: "Liquidity Backing",
-    desc: "60% of all ICO funds are deployed directly to the QuickSwap liquidity pool on Polygon PoS. This ensures deep liquidity, price stability, and real on-chain value for every OKBOND holder.",
+    title: "Liquidity Information",
+    desc: "Liquidity availability and market price can change. No price stability, liquidity, or value is guaranteed for OKBOND holders.",
     accent: "from-blue-500/15 to-blue-500/5",
     border: "border-blue-500/30",
     glow: "shadow-blue-500/15",
     iconBg: "bg-blue-500/15 border-blue-500/30",
     iconColor: "text-blue-400",
-    tag: "60% to QuickSwap LP",
+    tag: "Liquidity is not guaranteed",
     tagColor: "bg-blue-500/15 border-blue-500/25 text-blue-400",
   },
 ];
@@ -70,7 +70,7 @@ export default function SafetyVault() {
             </span>
           </h2>
           <p className="text-muted-foreground mt-3 max-w-xl mx-auto text-sm leading-relaxed">
-            Your funds are protected at every step. Our smart contract enforces capital safety so you never have to trust anyone — only the code.
+            This is a concept, not a product or protection service. No capital protection is provided for OKBOND, staking, rewards, utilities, or other features. Lottery refund eligibility is conditional and specific to the Lottery contract.
           </p>
         </motion.div>
 
@@ -127,9 +127,9 @@ export default function SafetyVault() {
           className="mt-10 flex flex-wrap items-center justify-center gap-6 text-xs text-muted-foreground"
         >
           {[
-            { dot: "bg-primary", text: "Smart Contract Verified on Polygon PoS" },
-            { dot: "bg-emerald-400", text: "Auto-Refund on Non-Win" },
-            { dot: "bg-blue-400", text: "60% Liquidity Pool Backed" },
+            { dot: "bg-primary", text: "Lottery source Exact Match verified; not audited" },
+            { dot: "bg-emerald-400", text: "Conditional Lottery claimRefund()" },
+            { dot: "bg-blue-400", text: "Liquidity and market value can change" },
           ].map(item => (
             <div key={item.text} className="flex items-center gap-2">
               <span className={`w-1.5 h-1.5 rounded-full ${item.dot} flex-shrink-0`} />

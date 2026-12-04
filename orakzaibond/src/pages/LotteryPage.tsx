@@ -14,13 +14,13 @@ const EXPLORER_URL = `https://polygonscan.com/address/${LOTTERY_ADDRESS}#code`;
 const steps = [
   { number: "01", icon: Ticket, title: "Enter the draw", copy: "The verified contract accepts one entry per wallet. The current entry amount is read directly from the contract terminal below." },
   { number: "02", icon: LockKeyhole, title: "Wait for selection", copy: "The owner can select winners after the 60-day lock and when at least five wallets have entered. Selection is not automatic." },
-  { number: "03", icon: Trophy, title: "Check your outcome", copy: "The contract records five winners. Winners can claim POL; eligible non-winners can call the contract to claim their deposited OKBOND back." },
+  { number: "03", icon: Trophy, title: "Check your outcome", copy: "The contract records five winners. Winners can claim POL; a non-winner with a recorded deposit can call claimRefund() after selection to receive their full recorded deposit." },
 ];
 
 const faqs = [
   { q: "What does it cost to enter?", a: "The OKBOND entry amount is read from the connected Polygon contract and shown in the terminal. Polygon network gas is separate and varies with network conditions." },
   { q: "How are winners selected?", a: "The verified source uses block timestamp, block prevrandao, an index and the player count, and only the contract owner can call winner selection after the lock. This is not Chainlink VRF and should not be described as manipulation-proof." },
-  { q: "When can I claim a refund?", a: "After winners are selected, an address that is not a winner and has a recorded deposit can call claimRefund. A transaction and Polygon gas are required. The contract source does not guarantee a claim time or independent reserve backing." },
+  { q: "When can I claim a refund?", a: "After winner selection is complete, a caller who was not a winner and has a recorded deposit can call claimRefund(). The function transfers the caller’s full recorded deposit; there is no 90% calculation or 10% deduction. A transaction and Polygon gas are required." },
   { q: "What do winners receive?", a: "The contract divides its native POL balance by five when winners are selected. The reward amount is not the OKBOND entry deposit, and actual payout depends on the balance available at that time." },
   { q: "Is the contract audited?", a: "The repository's Polygon deployment manifest lists the source as verified and says an independent audit was not submitted. Source verification is not an independent security audit." },
   { q: "Which network and address should I verify?", a: "The deployment manifest identifies Polygon PoS (chain ID 137) and the contract linked here. Always check the address and network in your wallet before approving or sending a transaction." },
@@ -89,8 +89,8 @@ export default function LotteryPage() {
         <div className="lottery-transparency__facts">
           <article><Clock3 /><div><h3>60-day lock</h3><p>The source requires 60 days from the owner starting a round before selection.</p></div></article>
           <article><Users /><div><h3>Five winners · minimum five entrants</h3><p>Selection is owner-triggered and reverts unless at least five players have entered.</p></div></article>
-          <article><Coins /><div><h3>Separate assets</h3><p>Entry deposits are OKBOND. The per-winner reward is calculated from the contract's POL balance.</p></div></article>
-          <article><ShieldAlert /><div><h3>Understand the risks</h3><p>Randomness uses block data rather than Chainlink VRF; the source lists owner-only selection. No independent audit is recorded in the manifest.</p></div></article>
+          <article><Coins /><div><h3>Lottery refund terms</h3><p>The proposed model is a 90% refund of eligible Lottery participation capital with 10% non-refundable. It is not implemented or guaranteed. Current claimRefund() behavior is separate: eligible non-winners can claim their full recorded deposit after winner selection.</p></div></article>
+          <article><ShieldAlert /><div><h3>Understand the risks</h3><p>Randomness uses block data rather than Chainlink VRF; the source lists owner-only selection. No independent audit has been submitted. No capital protection is offered for tokens, staking, rewards, utilities, or other features.</p></div></article>
         </div>
       </section>
 

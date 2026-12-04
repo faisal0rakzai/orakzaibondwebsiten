@@ -351,7 +351,7 @@ export default function ICOModule({
               OKBOND <span className="text-primary">ICO Phase 1</span>
             </h2>
             <p className="text-muted-foreground text-sm sm:text-base max-w-xl leading-relaxed">
-              Join the sovereign currency of power. Participate in Phase 1 at the lowest possible price before exchange listings.
+              Review the published Phase 1 sale information, eligibility, terms, and risks. Prices, availability, and future exchange listings are not guaranteed.
             </p>
           </div>
           <ICOPhaseCards />

@@ -1,55 +1,25 @@
-/**
- * TrustStrip — a compact, sticky trust-signal bar shown across all pages.
- * Shows live/verified status of key transparency pillars:
- *   • Smart contract security reviewed
- *   • On-chain (Polygon Mainnet)
- *   • Real-world asset backed
- *   • Verified contracts on PolygonScan
- *   • 100-year vision
- */
 import { motion } from "framer-motion";
-import { Shield, Zap, Building2, FileCheck, Globe } from "lucide-react";
+import { FileCode2, ShieldAlert } from "lucide-react";
 
 const BADGES = [
   {
-    icon: Shield,
-    label: "Institutional Security Grade",
-    color: "#22c55e",
-    dot: "#22c55e",
-    href: "https://drive.google.com/file/d/1T_isI9xvQQr_Mbkt1YyBvNF4kLUOcVgj/view?usp=drivesdk",
-  },
-  {
-    icon: Zap,
-    label: "Luxury Brand Partner: Shamim Forever",
+    icon: FileCode2,
+    label: "Token source · Exact Match · not an audit",
     color: "#D4AF37",
-    dot: "#22c55e",
-    href: "https://www.shamimforever.com",
+    href: "https://polygonscan.com/address/0xA61aA3460561A91A7402A3F32413e7253fE75bDa#code",
   },
   {
-    icon: Building2,
-    label: "Backed by Orakzai Properties",
+    icon: FileCode2,
+    label: "Lottery source · Exact Match · not an audit",
     color: "#D4AF37",
-    dot: "#D4AF37",
-    href: "/about",
+    href: "https://polygonscan.com/address/0x5bc55d4b347e39b986864e28604ddca5de6357b7#code",
   },
   {
-    icon: FileCheck,
-    label: "Verified Polygon Smart Contracts",
-    color: "#60A5FA",
-    dot: "#22c55e",
-    href: "https://polygonscan.com/token/0xA61aA3460561A91A7402A3F32413e7253fE75bDa",
-  },
-  {
-    icon: Globe,
-    label: "Global Financial Infrastructure",
-    color: "#a78bfa",
-    dot: "#a78bfa",
-    href: "/about",
+    icon: ShieldAlert,
+    label: "No independent Lottery audit submitted",
+    color: "#C6A75E",
   },
 ];
-
-// Duplicate so the marquee loop is seamless
-const ALL = [...BADGES, ...BADGES];
 
 export default function TrustStrip() {
   return (
@@ -67,44 +37,33 @@ export default function TrustStrip() {
         transition={{ duration: 28, repeat: Infinity, ease: "linear" }}
         style={{ width: "max-content" }}
       >
-        {ALL.map((badge, i) => {
+        {[...BADGES, ...BADGES].map((badge, i) => {
           const Icon = badge.icon;
-          const isExternal = badge.href.startsWith("http");
-          const Tag = isExternal ? "a" : "a";
-          return (
-            <Tag
-              key={i}
-              href={badge.href}
-              target={isExternal ? "_blank" : undefined}
-              rel={isExternal ? "noopener noreferrer" : undefined}
-              className="flex items-center gap-2 px-5 py-2 shrink-0 select-none group cursor-pointer"
-            >
-              {/* Separator dot */}
-              <span className="w-1 h-1 rounded-full opacity-30 mr-3 shrink-0" style={{ background: "#D4AF37" }} />
-
-              {/* Pulse dot */}
-              <span className="relative flex h-1.5 w-1.5 shrink-0">
-                <span
-                  className="animate-ping absolute inline-flex h-full w-full rounded-full opacity-60"
-                  style={{ background: badge.dot }}
-                />
-                <span
-                  className="relative inline-flex rounded-full h-1.5 w-1.5"
-                  style={{ background: badge.dot }}
-                />
-              </span>
-
-              <Icon
-                className="w-3 h-3 shrink-0 transition-opacity group-hover:opacity-100 opacity-80"
-                style={{ color: badge.color }}
-              />
-              <span
-                className="text-[10px] font-semibold tracking-widest uppercase whitespace-nowrap transition-colors group-hover:opacity-100 opacity-70"
-                style={{ color: badge.color }}
-              >
+          const content = (
+            <>
+              <span className="mr-3 h-1 w-1 shrink-0 rounded-full opacity-30" style={{ background: "#D4AF37" }} />
+              <span className="h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: badge.color }} />
+              <Icon aria-hidden="true" className="h-3 w-3 shrink-0 opacity-80" style={{ color: badge.color }} />
+              <span className="whitespace-nowrap text-[10px] font-semibold uppercase tracking-widest opacity-80" style={{ color: badge.color }}>
                 {badge.label}
               </span>
-            </Tag>
+            </>
+          );
+          const className = "flex shrink-0 select-none items-center gap-2 px-5 py-2";
+          return badge.href ? (
+            <a
+              key={`${badge.label}-${i}`}
+              href={badge.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`${className} cursor-pointer transition-opacity hover:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#d4af37]`}
+            >
+              {content}
+            </a>
+          ) : (
+            <span key={`${badge.label}-${i}`} className={className}>
+              {content}
+            </span>
           );
         })}
       </motion.div>

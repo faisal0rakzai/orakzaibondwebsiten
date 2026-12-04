@@ -1,273 +1,120 @@
 import { motion } from "framer-motion";
-import { FileText, Download, Shield, BookOpen, BarChart3, Scale, Lock } from "lucide-react";
+import { BookOpen, ExternalLink, FileCode2, FileText, ShieldAlert } from "lucide-react";
 
-/* ── Document data ─────────────────────────────────────────────────── */
 const DOCS = [
   {
     id: "whitepaper",
-    badge: "TECHNICAL WHITEPAPER",
-    icon: BookOpen,
     title: "OKBOND Whitepaper",
-    subtitle: "Technical & Financial Backbone",
-    description:
-      "Deep-dive into OKBOND's smart contract architecture, Polygon PoS integration, Lottery algorithm, on-chain randomness, token distribution, and governance model.",
-    size: "2.4 MB",
-    pages: "38 Pages",
+    subtitle: "Project-authored document",
+    description: "Review the project's technical and financial descriptions. Project documents may include proposals; they do not replace deployed contract code or establish an audit, backing, or guaranteed outcome.",
+    href: "/whitepaper",
+    icon: BookOpen,
     accent: "#EAB308",
-    accentRgb: "234,179,8",
-    border: "rgba(234,179,8,0.28)",
-    glow: "rgba(234,179,8,0.12)",
-    iconBg: "rgba(234,179,8,0.12)",
-    dlHref: "/whitepaper",
-    viewHref: "/whitepaper",
+    external: false,
   },
   {
-    id: "pitchdeck",
-    badge: "MARKETING OVERVIEW",
-    icon: BarChart3,
-    title: "OKBOND Marketing Overview",
-    subtitle: "Investor Introduction · Official PDF",
-    description:
-      "Official investor-facing marketing overview and introduction to the Orakzai Bond ecosystem — product suite, use cases, and the OKBOND investment opportunity.",
-    size: "PDF",
-    pages: "Official Document",
-    accent: "#a78bfa",
-    accentRgb: "167,139,250",
-    border: "rgba(167,139,250,0.28)",
-    glow: "rgba(167,139,250,0.10)",
-    iconBg: "rgba(167,139,250,0.12)",
-    dlHref: "https://drive.google.com/uc?export=download&id=1Q6bClDOeBCBxBZfKdD9SnqSpNFrG-u7A",
-    viewHref: "https://drive.google.com/file/d/1Q6bClDOeBCBxBZfKdD9SnqSpNFrG-u7A/view?usp=drivesdk",
+    id: "marketing",
+    title: "Marketing Overview",
+    subtitle: "Project introduction",
+    description: "An introductory overview of the OKBOND project and its stated ecosystem vision. Treat forward-looking features as proposals unless separately confirmed as live.",
+    href: "https://drive.google.com/file/d/1Q6bClDOeBCBxBZfKdD9SnqSpNFrG-u7A/view?usp=drivesdk",
+    icon: FileText,
+    accent: "#C6A75E",
+    external: true,
   },
   {
-    id: "audit",
-    badge: "SECURITY REVIEW",
-    icon: Shield,
-    title: "Smart Contract Security Review",
-    subtitle: "Polygon Mainnet · Independent Review",
-    description:
-      "Independent security review of all OKBOND smart contracts deployed on Polygon Mainnet — vulnerability assessment, reentrancy protection, ownership controls, and access control analysis.",
-    size: "PDF",
-    pages: "Security Review",
-    accent: "#22c55e",
-    accentRgb: "34,197,94",
-    border: "rgba(34,197,94,0.28)",
-    glow: "rgba(34,197,94,0.10)",
-    iconBg: "rgba(34,197,94,0.12)",
-    dlHref: "https://drive.google.com/uc?export=download&id=1T_isI9xvQQr_Mbkt1YyBvNF4kLUOcVgj",
-    viewHref: "https://drive.google.com/file/d/1T_isI9xvQQr_Mbkt1YyBvNF4kLUOcVgj/view?usp=drivesdk",
+    id: "token-source",
+    title: "OKBOND Token Source",
+    subtitle: "PolygonScan · Exact Match · not an audit",
+    description: "Open the token contract's PolygonScan page to inspect its published source code and deployment information.",
+    href: "https://polygonscan.com/address/0xA61aA3460561A91A7402A3F32413e7253fE75bDa#code",
+    icon: FileCode2,
+    accent: "#D4AF37",
+    external: true,
   },
   {
-    id: "legal",
-    badge: "LEGAL DISCLAIMER",
-    icon: Scale,
-    title: "Legal Disclaimer",
-    subtitle: "Terms & Conditions for Investors",
-    description:
-      "Full legal disclaimer, risk disclosures, token classification, jurisdictional limitations, and investor rights. Read before participating in any OKBOND offering.",
-    size: "PDF",
-    pages: "Legal Document",
-    accent: "#60a5fa",
-    accentRgb: "96,165,250",
-    border: "rgba(96,165,250,0.28)",
-    glow: "rgba(96,165,250,0.10)",
-    iconBg: "rgba(96,165,250,0.12)",
-    dlHref: "/whitepaper",
-    viewHref: "/whitepaper",
+    id: "lottery-source",
+    title: "Lottery Contract Source",
+    subtitle: "PolygonScan · Exact Match · not an audit",
+    description: "Inspect the deployed Lottery source and claimRefund() behavior on PolygonScan. PolygonScan reports no security audit submitted.",
+    href: "https://polygonscan.com/address/0x5bc55d4b347e39b986864e28604ddca5de6357b7#code",
+    icon: FileCode2,
+    accent: "#D4AF37",
+    external: true,
+  },
+  {
+    id: "risk-disclosure",
+    title: "Risk Disclosure",
+    subtitle: "Terms and limitations",
+    description: "Read the project risk, Lottery eligibility, and no-guarantee disclosures.",
+    href: "/legal",
+    icon: ShieldAlert,
+    accent: "#C6A75E",
+    external: false,
   },
 ];
 
-/* ── 3D PDF icon ────────────────────────────────────────────────────── */
-function PdfIcon3D({ color, Icon }: { color: string; Icon: React.ElementType }) {
-  return (
-    <div className="relative w-16 h-[72px] select-none flex-shrink-0">
-      {/* Page shadow */}
-      <div className="absolute inset-0 rounded-xl" style={{ background: color, opacity: 0.08, transform: "translate(4px,6px)", filter: "blur(6px)" }} />
-      {/* Page body */}
-      <div className="absolute inset-0 rounded-xl flex flex-col overflow-hidden"
-        style={{ background: `linear-gradient(145deg,#1a1f35 0%,#0d1020 100%)`, border: `1.5px solid ${color}40`, boxShadow: `inset 0 0 18px ${color}10` }}>
-        {/* Top fold corner */}
-        <div className="absolute top-0 right-0 w-0 h-0"
-          style={{ borderLeft: "12px solid transparent", borderTop: `12px solid ${color}60` }} />
-        <div className="absolute top-0 right-0 w-0 h-0"
-          style={{ borderLeft: "12px solid transparent", borderTop: "12px solid #0d1020" }} />
-        {/* PDF label strip */}
-        <div className="absolute bottom-0 left-0 right-0 py-1 flex items-center justify-center"
-          style={{ background: `${color}22`, borderTop: `1px solid ${color}30` }}>
-          <span className="text-[9px] font-black tracking-widest" style={{ color }}>PDF</span>
-        </div>
-        {/* Center icon */}
-        <div className="flex-1 flex items-center justify-center">
-          <Icon className="w-6 h-6" style={{ color }} />
-        </div>
-      </div>
-    </div>
-  );
-}
-
-/* ── Document Card ──────────────────────────────────────────────────── */
-function DocCard({ doc, i }: { doc: (typeof DOCS)[number]; i: number }) {
-  const Icon = doc.icon;
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 28 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.55, delay: i * 0.1 }}
-      whileHover={{ y: -4 }}
-      className="group relative rounded-3xl p-6 flex flex-col gap-5 overflow-hidden"
-      style={{
-        background: `linear-gradient(145deg, rgba(10,14,28,0.95) 0%, rgba(6,9,18,0.98) 100%)`,
-        border: `1px solid ${doc.border}`,
-        boxShadow: `0 0 0 1px rgba(255,255,255,0.02), 0 8px 40px ${doc.glow}`,
-        backdropFilter: "blur(20px)",
-      }}
-    >
-      {/* Glassmorphism inner glow */}
-      <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
-        style={{ background: `radial-gradient(ellipse 60% 40% at 50% 0%, ${doc.glow}, transparent)` }} />
-
-      {/* Top row: badge + size */}
-      <div className="flex items-start justify-between gap-2">
-        <span className="text-[9px] font-black uppercase tracking-widest px-2.5 py-1 rounded-lg"
-          style={{ background: `rgba(${doc.accentRgb},0.12)`, border: `1px solid rgba(${doc.accentRgb},0.25)`, color: doc.accent }}>
-          {doc.badge}
-        </span>
-        <div className="flex items-center gap-1.5 flex-shrink-0">
-          <Lock className="w-3 h-3" style={{ color: doc.accent, opacity: 0.6 }} />
-          <span className="text-[10px] font-mono text-foreground/40 uppercase tracking-wider">{doc.size}</span>
-        </div>
-      </div>
-
-      {/* Icon + title */}
-      <div className="flex items-center gap-4">
-        <PdfIcon3D color={doc.accent} Icon={Icon} />
-        <div className="min-w-0">
-          <h3 className="font-black text-foreground text-base leading-tight">{doc.title}</h3>
-          <p className="text-xs mt-0.5" style={{ color: doc.accent, opacity: 0.75 }}>{doc.subtitle}</p>
-          <p className="text-[10px] font-mono text-foreground/30 mt-1 uppercase tracking-wider">{doc.pages}</p>
-        </div>
-      </div>
-
-      {/* Description */}
-      <p className="text-sm text-foreground/55 leading-relaxed flex-1">{doc.description}</p>
-
-      {/* Action buttons */}
-      <div className="flex gap-2.5 mt-auto">
-        <motion.a
-          href={doc.dlHref} target="_blank" rel="noopener noreferrer"
-          whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.97 }}
-          className="flex-1 flex items-center justify-center gap-2 h-11 rounded-xl font-black text-sm transition-all"
-          style={{
-            background: `linear-gradient(135deg, ${doc.accent} 0%, rgba(${doc.accentRgb},0.75) 100%)`,
-            color: "#060818",
-            boxShadow: `0 0 20px rgba(${doc.accentRgb},0.35), 0 4px 12px rgba(0,0,0,0.4)`,
-          }}
-        >
-          <Download className="w-4 h-4" />
-          Download Now
-        </motion.a>
-        <motion.a
-          href={doc.viewHref} target="_blank" rel="noopener noreferrer"
-          whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.97 }}
-          className="flex items-center justify-center gap-1.5 h-11 px-4 rounded-xl font-bold text-sm transition-all border"
-          style={{ borderColor: `rgba(${doc.accentRgb},0.3)`, color: doc.accent, background: `rgba(${doc.accentRgb},0.06)` }}
-        >
-          <FileText className="w-4 h-4" />
-          View
-        </motion.a>
-      </div>
-    </motion.div>
-  );
-}
-
-/* ── Main Section ───────────────────────────────────────────────────── */
 export default function ResourcesSection() {
   return (
-    <section id="resources" className="py-28 relative overflow-hidden"
-      style={{ background: "linear-gradient(180deg, #060818 0%, #04050f 60%, #060818 100%)" }}>
-
-      {/* ── Background: Security Shield watermark ── */}
-      <div className="absolute inset-0 flex items-center justify-center pointer-events-none overflow-hidden">
-        <Shield className="w-[520px] h-[520px] opacity-[0.022] text-primary" />
-      </div>
-
-      {/* Subtle radial glows */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_30%_at_50%_0%,rgba(234,179,8,0.06),transparent)] pointer-events-none" />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_50%_25%_at_50%_100%,rgba(96,165,250,0.03),transparent)] pointer-events-none" />
-
-      <div className="container mx-auto px-4 max-w-6xl relative z-10">
-
-        {/* ── Section header ── */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
+    <section id="resources" className="relative overflow-hidden bg-[#070807] py-20 sm:py-24">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_30%_at_50%_0%,rgba(234,179,8,0.06),transparent)]" />
+      <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
+        <motion.header
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.65 }}
-          className="text-center mb-14"
+          transition={{ duration: 0.5 }}
+          className="mx-auto mb-10 max-w-3xl text-center"
         >
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/25 bg-primary/6 mb-5">
-            <Shield className="w-3.5 h-3.5 text-primary" />
-            <span className="text-[10px] font-black uppercase tracking-widest text-primary">Resources & Documents</span>
-          </div>
-          <h2 className="text-4xl md:text-5xl font-black text-foreground mb-4 leading-tight">
-            The Orakzai{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-yellow-300 to-primary">
-              Document Vault
-            </span>
+          <p className="mb-3 text-[10px] font-bold uppercase tracking-[0.24em] text-[#d4af37]">Resources &amp; disclosures</p>
+          <h2 className="text-3xl font-semibold leading-tight text-white sm:text-4xl" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>
+            Project documents &amp; on-chain sources
           </h2>
-          <p className="text-foreground/55 text-lg max-w-2xl mx-auto leading-relaxed">
-            Every official document in one secure place. Download our whitepapers, pitch decks,
-            audit certificates, and legal disclosures — all verified and digitally sealed.
+          <p className="mt-4 text-sm leading-6 text-white/55 sm:text-base">
+            Source verification is not an audit. No independent security audit report is submitted for the Lottery contract.
           </p>
+        </motion.header>
 
-          {/* Trust indicators */}
-          <div className="flex flex-wrap items-center justify-center gap-3 mt-6">
-            {[
-              { label: "SSL Encrypted", color: "text-emerald-400 border-emerald-400/25 bg-emerald-400/6" },
-              { label: "Verified by Orakzai Group", color: "text-primary border-primary/25 bg-primary/6" },
-              { label: "Free to Download", color: "text-sky-400 border-sky-400/25 bg-sky-400/6" },
-            ].map((b) => (
-              <span key={b.label} className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border text-[10px] font-black uppercase tracking-wider ${b.color}`}>
-                <span className="w-1.5 h-1.5 rounded-full bg-current" />
-                {b.label}
-              </span>
-            ))}
-          </div>
-        </motion.div>
-
-        {/* ── Document Grid: 4 cards ── */}
-        <div className="grid sm:grid-cols-2 xl:grid-cols-4 gap-5">
-          {DOCS.map((doc, i) => <DocCard key={doc.id} doc={doc} i={i} />)}
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          {DOCS.map((doc, i) => {
+            const Icon = doc.icon;
+            return (
+              <motion.article
+                key={doc.id}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.45, delay: (i % 3) * 0.06 }}
+                className="flex h-full flex-col rounded-2xl border border-white/10 bg-black/35 p-5 sm:p-6"
+              >
+                <div className="flex items-center gap-3">
+                  <span className="rounded-xl border border-[#d4af37]/20 bg-[#d4af37]/[0.06] p-3" style={{ color: doc.accent }}>
+                    <Icon className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  <div className="min-w-0">
+                    <h3 className="font-semibold text-white">{doc.title}</h3>
+                    <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.12em]" style={{ color: doc.accent }}>{doc.subtitle}</p>
+                  </div>
+                </div>
+                <p className="mt-4 flex-1 text-sm leading-6 text-white/55">{doc.description}</p>
+                <a
+                  href={doc.href}
+                  target={doc.external ? "_blank" : undefined}
+                  rel={doc.external ? "noopener noreferrer" : undefined}
+                  className="mt-5 inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-[#d4af37]/25 px-4 py-2 text-sm font-semibold text-[#f0d77e] transition hover:bg-[#d4af37]/[0.08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d4af37]"
+                >
+                  {doc.external ? "Open source" : "Read document"}
+                  <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                </a>
+              </motion.article>
+            );
+          })}
         </div>
 
-        {/* ── Divider rule ── */}
-        <div className="my-12 flex items-center gap-4">
-          <div className="flex-1 h-px bg-gradient-to-r from-transparent via-primary/20 to-transparent" />
-          <Shield className="w-5 h-5 text-primary/30" />
-          <div className="flex-1 h-px bg-gradient-to-r from-transparent via-primary/20 to-transparent" />
-        </div>
-
-        {/* ── Footer note ── */}
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.3 }}
-          className="flex flex-col sm:flex-row items-center justify-center gap-3 text-center"
-        >
-          <div className="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0"
-            style={{ background: "rgba(234,179,8,0.10)", border: "1px solid rgba(234,179,8,0.25)" }}>
-            <Lock className="w-4 h-4 text-primary" />
-          </div>
-          <p className="text-sm text-foreground/40 max-w-xl leading-relaxed">
-            All documents are the exclusive property of{" "}
-            <span className="text-primary/70 font-bold">Orakzai Group</span>.
-            For official verification, contact our support via the{" "}
-            <span className="text-emerald-400/80 font-bold">WhatsApp Support Bot</span>{" "}
-            at the bottom-right of this page.
-          </p>
-        </motion.div>
+        <p className="mt-7 flex items-center justify-center gap-2 text-center text-xs leading-5 text-white/40">
+          <ShieldAlert className="h-4 w-4 shrink-0 text-amber-300/70" aria-hidden="true" />
+          No independent Lottery audit report is linked because none has been established.
+        </p>
       </div>
     </section>
   );

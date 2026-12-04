@@ -215,12 +215,12 @@ const CONTINENTS = [
 ];
 
 const values = [
-  { icon: CheckCircle, label: "Transparency", desc: "All contracts are open-source and verified on PolygonScan." },
-  { icon: Users,       label: "Community First", desc: "Token holders vote on major decisions via on-chain governance." },
-  { icon: Target,      label: "Real Utility",    desc: "OKBOND is built for real-world utility within a global digital ecosystem — not just speculation." },
-  { icon: Shield,      label: "Protection",      desc: "Capital protection is hardcoded into the Lottery smart contract." },
-  { icon: Sparkles,    label: "Luxury Commerce", desc: "Integrated with Shamim Forever, a premier global luxury brand." },
-  { icon: Globe,       label: "Real Estate",     desc: "Backed by Orakzai Properties, a forthcoming digital real estate marketplace." },
+  { icon: CheckCircle, label: "Transparency", desc: "Lottery and token contract source code is Exact Match verified on PolygonScan; verification is not an audit." },
+  { icon: Users,       label: "Community Engagement", desc: "Community engagement is encouraged; no on-chain governance rights are represented here." },
+  { icon: Target,      label: "Planned Utilities", desc: "Utility concepts remain subject to confirmed launch and availability; no investment outcome is promised." },
+  { icon: Shield,      label: "Protection",      desc: "Lottery contract refund eligibility is conditional; it does not protect OKBOND tokens or other features." },
+  { icon: Sparkles,    label: "External Brand", desc: "No OKBOND partnership or payment integration with Shamim Forever is confirmed." },
+  { icon: Globe,       label: "Real Estate",     desc: "A planned digital real estate marketplace; no real-asset backing is verified." },
 ];
 
 /* ── Helper Components ────────────────────────────────────────────── */
@@ -510,10 +510,9 @@ export default function AboutPage() {
                   <Sparkles className="w-20 h-20 text-primary" />
                 </div>
                 <h3 className="text-2xl font-bold text-white mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Shamim Forever</h3>
-                <p className="text-primary/80 text-xs font-bold uppercase tracking-widest mb-4">Luxury Brand Partner</p>
+                <p className="text-primary/80 text-xs font-bold uppercase tracking-widest mb-4">External Brand</p>
                 <p className="text-muted-foreground text-sm leading-relaxed mb-6">
-                  A global luxury powerhouse integrating OKBOND for secure, premium transactions. 
-                  Experience the pinnacle of high-end commerce within our ecosystem.
+                  Shamim Forever is an external brand. No OKBOND partnership, payment integration, or transaction availability is confirmed.
                 </p>
                 <a href="https://www.shamimforever.com" target="_blank" className="inline-flex items-center gap-2 text-primary text-sm font-bold hover:gap-3 transition-all">
                   Visit Shamim Forever <ArrowRight className="w-4 h-4" />
@@ -534,8 +533,7 @@ export default function AboutPage() {
                 <h3 className="text-2xl font-bold text-white mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Orakzai Properties</h3>
                 <p className="text-muted-foreground text-xs font-bold uppercase tracking-widest mb-4">Real Estate Marketplace</p>
                 <p className="text-muted-foreground text-sm leading-relaxed mb-6">
-                  The future of digital real estate. A secure marketplace for tokenized property 
-                  exchanges and high-yield real estate investments. Coming Soon.
+                  A planned digital real estate marketplace concept. No property backing, investment return, or launch availability is verified.
                 </p>
                 <span className="inline-flex items-center gap-2 text-muted-foreground/60 text-sm font-bold">
                   Exploring the Future <Clock className="w-4 h-4" />
@@ -552,7 +550,7 @@ export default function AboutPage() {
               { value: "Powered by OKBOND",  label: "Infrastructure" },
               { value: "10M",    label: "Total Supply" },
               { value: "$0.50",  label: "ICO Phase 1 Price" },
-              { value: "100%",   label: "Target ROI" },
+              { value: "—",      label: "No ROI or return is guaranteed" },
             ].map((stat, i) => (
               <motion.div key={stat.label} custom={i} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp}
                 className="rounded-2xl border border-primary/20 bg-card p-5 text-center">
