@@ -75,6 +75,10 @@ export default function Navbar({ address, okbondBalance, onConnect, onDisconnect
           <span className="hover:text-primary transition-colors cursor-pointer">Ecosystem</span>
         </Link>
 
+        <Link href="/foundation-partnership">
+          <span className="hover:text-primary transition-colors cursor-pointer">Foundation</span>
+        </Link>
+
         <Link href="/services">
           <span className="relative flex items-center gap-2 hover:text-primary transition-colors text-primary cursor-pointer">
             {t("nav.ico")}

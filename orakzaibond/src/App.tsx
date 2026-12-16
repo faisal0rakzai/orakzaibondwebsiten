@@ -42,6 +42,7 @@ import DashboardPage from "./pages/DashboardPage";
 import StakingPage from "./pages/StakingPage";
 import VaultPage from "./pages/VaultPage";
 import SecurityPage from "./pages/SecurityPage";
+import FoundationPartnershipPage from "./pages/FoundationPartnershipPage";
 import RegistryPage from "./pages/RegistryPage";
 import ServiceExplorerPage from "./pages/ServiceExplorerPage";
 import CatalogServicePage from "./pages/CatalogServicePage";
@@ -53,6 +54,7 @@ import PresenceGlow from "./components/PresenceGlow";
 import FilmGrain from "./components/FilmGrain";
 import OKBONDHeatmap from "./components/OKBONDHeatmap";
 import OKBONDFAQSection from "./components/OKBONDFAQSection";
+import FoundationPartnership from "./components/FoundationPartnership";
 import TrustStrip from "./components/TrustStrip";
 import WalletModal from "./components/WalletModal";
 // OKBONDCalculator was previously rendered on the homepage; per Chairman
@@ -346,6 +348,9 @@ function App() {
                 <ErrorBoundary scope="OKBONDFAQSection" silent>
                   <OKBONDFAQSection />
                 </ErrorBoundary>
+                <ErrorBoundary scope="FoundationPartnership" silent>
+                  <FoundationPartnership compact />
+                </ErrorBoundary>
               </>
             </Route>
             <Route path="/services/all" component={AllServicesPage} />
@@ -391,6 +396,7 @@ function App() {
             <Route path="/staking" component={StakingPage} />
             <Route path="/vault" component={VaultPage} />
             <Route path="/security" component={SecurityPage} />
+            <Route path="/foundation-partnership" component={FoundationPartnershipPage} />
             <Route path="/registry" component={RegistryPage} />
             <Route path="/community-hub" component={CommunityHubPage} />
             <Route path="/profile/:username" component={ProfilePage} />

@@ -70,6 +70,7 @@ const socials = [
 
 const links = [
   { labelKey: "nav.about", label: "About", href: "/about" },
+  { labelKey: "nav.about", label: "Foundation partnership", href: "/foundation-partnership" },
   { labelKey: "nav.token", label: "Token", href: "/token" },
   { labelKey: "nav.icoBuy", label: "Services", href: "/services" },
   { labelKey: "nav.lottery", label: "Lottery", href: "/lottery" },

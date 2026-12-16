@@ -282,6 +282,12 @@ import { useEffect } from "react";
       canonical: BASE_URL + "/team",
       ogImage: "https://orakzaibond.com/opengraph.jpg",
     },
+    foundationPartnership: {
+      title: "Orakzai Bond & Orakzai Foundation | 10% Profit Commitment",
+      description:
+        "Discover Orakzai Bond's commitment to allocate 10% of net profits toward Orakzai Foundation's humanitarian and community development mission.",
+      canonical: BASE_URL + "/foundation-partnership",
+    },
     vault: {
       title: "Vault — Reserve Information & Disclosure",
       description:
