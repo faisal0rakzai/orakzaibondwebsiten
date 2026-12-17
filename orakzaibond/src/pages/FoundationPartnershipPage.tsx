@@ -9,7 +9,7 @@ const structuredData = {
       "@id": "https://orakzaibond.com/foundation-partnership#webpage",
       url: "https://orakzaibond.com/foundation-partnership",
       name: "Orakzai Bond & Orakzai Foundation | 10% Profit Commitment",
-      description: "Discover Orakzai Bond's announced commitment to allocate 10% of net profits toward Orakzai Foundation's humanitarian and community development mission.",
+      description: "Discover Orakzai Bond's 10% net-profit commitment supporting Orakzai Foundation's humanitarian and community development mission.",
       isPartOf: { "@id": "https://orakzaibond.com/#website" },
       about: [
         { "@id": "https://orakzaibond.com/#organization" },
@@ -21,7 +21,7 @@ const structuredData = {
       "@id": "https://www.orakzai.org/#organization",
       name: "Orakzai Foundation",
       url: "https://www.orakzai.org/",
-      description: "An independent humanitarian and community development initiative. Legal registration remains pending.",
+      description: "An independent humanitarian and community development initiative focused on education, humanitarian assistance, opportunity and community development.",
     },
   ],
 };
